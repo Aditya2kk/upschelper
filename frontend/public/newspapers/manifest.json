@@ -1,6 +1,40 @@
 {
-  "lastFetch": "2026-11-28T20:52:09.997Z",
+  "lastFetch": "2026-11-29T19:45:31.386Z",
   "newspapers": [
+    {
+      "id": "tg-9515",
+      "telegramMsgId": 9515,
+      "title": "The Hindu — Delhi Edition",
+      "originalFilename": "th.th_delhi.29_11_2026.pdf",
+      "caption": "Good Morning",
+      "editionDate": "2026-11-29",
+      "displayDate": "Sunday, 29 November 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/The-Hindu-Delhi-2026-11-29.pdf",
+      "filename": "The-Hindu-Delhi-2026-11-29.pdf",
+      "fileSize": 11675550,
+      "fileSizeMB": "11.1",
+      "fetchedAt": "01:15 am",
+      "fetchedTimestamp": "2026-11-29T19:45:28.823Z",
+      "source": "National Daily Edition"
+    },
+    {
+      "id": "tg-9516",
+      "telegramMsgId": 9516,
+      "title": "The Hindu — International Edition",
+      "originalFilename": "th.th_international_sm.29_11_2026.pdf",
+      "caption": "Good Morning",
+      "editionDate": "2026-11-29",
+      "displayDate": "Sunday, 29 November 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/The-Hindu-International-2026-11-29.pdf",
+      "filename": "The-Hindu-International-2026-11-29.pdf",
+      "fileSize": 2590007,
+      "fileSizeMB": "2.5",
+      "fetchedAt": "01:15 am",
+      "fetchedTimestamp": "2026-11-29T19:45:11.666Z",
+      "source": "National Daily Edition"
+    },
     {
       "id": "tg-1598",
       "telegramMsgId": 1598,
@@ -6514,5 +6548,5 @@
     }
   ],
   "channel": "National e-Paper Archives",
-  "totalPapers": 383
+  "totalPapers": 385
 }
