@@ -1,5 +1,5 @@
 {
-  "lastFetch": "2026-12-04T17:32:27.520Z",
+  "lastFetch": "2026-12-04T17:38:37.210Z",
   "newspapers": [
     {
       "id": "tg-1608",
@@ -14,42 +14,8 @@
       "filename": "Indian-Express-Delhi-2026-12-04.pdf",
       "fileSize": 9965313,
       "fileSizeMB": "9.5",
-      "fetchedAt": "12:08 pm",
-      "fetchedTimestamp": "2026-12-04T06:38:15.056Z",
-      "source": "National Daily Edition"
-    },
-    {
-      "id": "tg-9526",
-      "telegramMsgId": 9526,
-      "title": "The Hindu — Delhi Edition",
-      "originalFilename": "th.th_delhi.04_12_2026 2.pdf",
-      "caption": "Good Morning",
-      "editionDate": "2026-12-04",
-      "displayDate": "Friday, 4 December 2026",
-      "language": "English",
-      "pdfUrl": "/newspapers/The-Hindu-Delhi-2026-12-04.pdf",
-      "filename": "The-Hindu-Delhi-2026-12-04.pdf",
-      "fileSize": 17152958,
-      "fileSizeMB": "16.4",
-      "fetchedAt": "12:07 pm",
-      "fetchedTimestamp": "2026-12-04T06:37:21.357Z",
-      "source": "National Daily Edition"
-    },
-    {
-      "id": "tg-9525",
-      "telegramMsgId": 9525,
-      "title": "The Hindu — International Edition",
-      "originalFilename": "th.th_international.04_12_2026.pdf",
-      "caption": "",
-      "editionDate": "2026-12-04",
-      "displayDate": "Friday, 4 December 2026",
-      "language": "English",
-      "pdfUrl": "/newspapers/The-Hindu-International-2026-12-04.pdf",
-      "filename": "The-Hindu-International-2026-12-04.pdf",
-      "fileSize": 4894138,
-      "fileSizeMB": "4.7",
-      "fetchedAt": "12:07 pm",
-      "fetchedTimestamp": "2026-12-04T06:37:30.183Z",
+      "fetchedAt": "11:08 pm",
+      "fetchedTimestamp": "2026-12-04T17:38:36.484Z",
       "source": "National Daily Edition"
     },
     {
@@ -6701,5 +6667,5 @@
     }
   ],
   "channel": "National e-Paper Archives",
-  "totalPapers": 394
+  "totalPapers": 392
 }
