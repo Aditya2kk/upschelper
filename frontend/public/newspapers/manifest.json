@@ -1,5 +1,5 @@
 {
-  "lastFetch": "2026-12-06T06:12:34.616Z",
+  "lastFetch": "2026-12-06T06:12:36.583Z",
   "newspapers": [
     {
       "id": "tg-1613",
@@ -15,7 +15,7 @@
       "fileSize": 7959840,
       "fileSizeMB": "7.6",
       "fetchedAt": "11:42 am",
-      "fetchedTimestamp": "2026-12-06T06:12:31.266Z",
+      "fetchedTimestamp": "2026-12-06T06:12:33.315Z",
       "source": "National Daily Edition"
     },
     {
@@ -31,8 +31,8 @@
       "filename": "The-Hindu-Delhi-2026-12-06.pdf",
       "fileSize": 3607772,
       "fileSizeMB": "3.4",
-      "fetchedAt": "11:41 am",
-      "fetchedTimestamp": "2026-12-06T06:11:58.583Z",
+      "fetchedAt": "11:42 am",
+      "fetchedTimestamp": "2026-12-06T06:12:07.428Z",
       "source": "National Daily Edition"
     },
     {
@@ -49,7 +49,7 @@
       "fileSize": 5088333,
       "fileSizeMB": "4.9",
       "fetchedAt": "11:42 am",
-      "fetchedTimestamp": "2026-12-06T06:12:06.170Z",
+      "fetchedTimestamp": "2026-12-06T06:12:07.461Z",
       "source": "National Daily Edition"
     },
     {
