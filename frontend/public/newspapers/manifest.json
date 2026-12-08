@@ -1,6 +1,57 @@
 {
-  "lastFetch": "2026-12-07T20:32:13.969Z",
+  "lastFetch": "2026-12-08T13:13:09.882Z",
   "newspapers": [
+    {
+      "id": "tg-1619",
+      "telegramMsgId": 1619,
+      "title": "Indian Express — Delhi Edition",
+      "originalFilename": "INDIAN EXPRESS HD Delhi 08~12~2026.pdf",
+      "caption": "INDIAN EXPRESS HD Delhi 08~12~2026",
+      "editionDate": "2026-12-08",
+      "displayDate": "Tuesday, 8 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/Indian-Express-Delhi-2026-12-08.pdf",
+      "filename": "Indian-Express-Delhi-2026-12-08.pdf",
+      "fileSize": 7538044,
+      "fileSizeMB": "7.2",
+      "fetchedAt": "06:43 pm",
+      "fetchedTimestamp": "2026-12-08T13:13:06.800Z",
+      "source": "National Daily Edition"
+    },
+    {
+      "id": "tg-9535",
+      "telegramMsgId": 9535,
+      "title": "The Hindu — Delhi Edition",
+      "originalFilename": "th.th_delhi.08_12_2026.pdf",
+      "caption": "Good Morning",
+      "editionDate": "2026-12-08",
+      "displayDate": "Tuesday, 8 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/The-Hindu-Delhi-2026-12-08.pdf",
+      "filename": "The-Hindu-Delhi-2026-12-08.pdf",
+      "fileSize": 14757442,
+      "fileSizeMB": "14.1",
+      "fetchedAt": "06:42 pm",
+      "fetchedTimestamp": "2026-12-08T13:12:38.049Z",
+      "source": "National Daily Edition"
+    },
+    {
+      "id": "tg-9534",
+      "telegramMsgId": 9534,
+      "title": "The Hindu — International Edition",
+      "originalFilename": "th.th_international.08_12_2026.pdf",
+      "caption": "",
+      "editionDate": "2026-12-08",
+      "displayDate": "Tuesday, 8 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/The-Hindu-International-2026-12-08.pdf",
+      "filename": "The-Hindu-International-2026-12-08.pdf",
+      "fileSize": 5487203,
+      "fileSizeMB": "5.2",
+      "fetchedAt": "06:42 pm",
+      "fetchedTimestamp": "2026-12-08T13:12:44.860Z",
+      "source": "National Daily Edition"
+    },
     {
       "id": "tg-1616",
       "telegramMsgId": 1616,
@@ -6854,5 +6905,5 @@
     }
   ],
   "channel": "National e-Paper Archives",
-  "totalPapers": 403
+  "totalPapers": 406
 }
