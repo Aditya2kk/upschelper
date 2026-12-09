@@ -1,6 +1,23 @@
 {
-  "lastFetch": "2026-12-09T05:59:19.867Z",
+  "lastFetch": "2026-12-09T13:33:04.566Z",
   "newspapers": [
+    {
+      "id": "tg-1623",
+      "telegramMsgId": 1623,
+      "title": "Indian Express — Delhi Edition",
+      "originalFilename": "INDIAN EXPRESS HD Delhi 09~12~2026.pdf",
+      "caption": "INDIAN EXPRESS HD Delhi 09~12~2026.pdf",
+      "editionDate": "2026-12-09",
+      "displayDate": "Wednesday, 9 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/Indian-Express-Delhi-2026-12-09.pdf",
+      "filename": "Indian-Express-Delhi-2026-12-09.pdf",
+      "fileSize": 8616477,
+      "fileSizeMB": "8.2",
+      "fetchedAt": "07:03 pm",
+      "fetchedTimestamp": "2026-12-09T13:33:04.081Z",
+      "source": "National Daily Edition"
+    },
     {
       "id": "tg-9537",
       "telegramMsgId": 9537,
@@ -6939,5 +6956,5 @@
     }
   ],
   "channel": "National e-Paper Archives",
-  "totalPapers": 408
+  "totalPapers": 409
 }
