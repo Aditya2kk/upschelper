@@ -1,399 +1,328 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
+  BookMarked,
   Compass,
-  Feather,
   Lock,
   LogIn,
-  Sparkles,
 } from 'lucide-react';
 import { PublicNavbar } from '../components/PublicNavbar';
 import { BrandMark } from '../components/BrandMark';
-import { CreativeMotionCanvas } from '../components/CreativeMotionCanvas';
-import { KineticAstrolabe } from '../components/KineticAstrolabe';
+import { EditorialMotionBackdrop } from '../components/EditorialMotionBackdrop';
+import { InteractiveFolioDeck } from '../components/InteractiveFolioDeck';
 import { useAuthStore } from '../store/authStore';
 
-const ROTATING_WORDS = ['Focused.', 'Structured.', 'Disciplined.', 'Yours.'];
-
-const MARQUEE_PILLARS = [
-  'Civil Services Preparation',
-  'Calm Reading Experience',
-  'Structured Clarity',
-  'Private Member Workspace',
-  'Focused Daily Habit',
-  'Built for Serious Aspirants',
+const TICKER_ITEMS = [
+  'UPSC CIVIL SERVICES',
+  'QUIET DAILY DISCIPLINE',
+  'CLUTTER-FREE READING',
+  'PRIVATE MEMBER DESK',
+  'DESIGNED FOR FOCUS',
 ];
 
-const STORY_PILLARS = [
+const STORY_CARDS = [
   {
+    number: '01',
     icon: Compass,
-    index: '01',
-    title: 'Crafted for Serious Preparation',
-    body: 'Designed as a calm, intentional sanctuary for UPSC aspirants who want depth and clarity instead of noisy, scattered feeds.',
+    tag: 'CLARITY',
+    title: 'Calm by design, never loud.',
+    body: 'Most preparation platforms overwhelm you with feeds and pop-ups. UPSC NewsHub is crafted like a clean reading desk so your attention stays on what matters.',
+    accent: 'bg-[#1E3A8A] text-white',
   },
   {
-    icon: Feather,
-    index: '02',
-    title: 'Minimal Outside. Powerful Inside.',
-    body: 'Everything you need for daily study, organization, and focused revision waits cleanly inside your personal account once you sign in.',
+    number: '02',
+    icon: BookMarked,
+    tag: 'DISCIPLINE',
+    title: 'Everything organized behind one door.',
+    body: 'No distractions on the surface. Sign in to unlock your structured workspace built exclusively for serious Civil Services preparation.',
+    accent: 'bg-[#EA580C] text-white',
   },
   {
+    number: '03',
     icon: Lock,
-    index: '03',
-    title: 'Private & Secure by Design',
-    body: 'Your workspace is protected behind authenticated sessions so your reading journey, personal materials, and progress stay strictly yours.',
+    tag: 'PRIVACY',
+    title: 'Strictly your personal space.',
+    body: 'Every session is authenticated and private to your account — keeping your preparation material, notes, and reading rhythm safe inside.',
+    accent: 'bg-[#14532D] text-white',
   },
 ];
 
-interface SpotlightCardProps {
-  icon: React.ComponentType<{ className?: string }>;
-  index: string;
-  title: string;
-  body: string;
-  delay: number;
-}
-
-const SpotlightPillarCard: React.FC<SpotlightCardProps> = ({
-  icon: Icon,
-  index,
-  title,
-  body,
-  delay,
-}) => {
-  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6 }}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}
-      className="relative rounded-2xl bg-[#161412]/80 border border-white/10 p-7 overflow-hidden backdrop-blur-md transition-colors hover:border-[#f0c05a]/45"
-    >
-      {/* Dynamic cursor-following warm spotlight */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(229,99,72,0.18), rgba(240,192,90,0.06) 45%, transparent 72%)`,
-        }}
-      />
-
-      <div className="relative z-10 flex flex-col justify-between h-full space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#e56348]/20 to-[#f0c05a]/15 border border-[#f0c05a]/30 flex items-center justify-center text-[#f0c05a]">
-            <Icon className="w-5 h-5" />
-          </div>
-          <span className="font-mono text-xs tracking-[0.2em] text-[#787166]">{index}</span>
-        </div>
-
-        <div className="space-y-2.5">
-          <h3 className="font-serif font-bold text-xl text-[#faf8f3] leading-snug">{title}</h3>
-          <p className="text-sm text-[#a39c90] leading-relaxed">{body}</p>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
-
-const headlineLine = {
-  hidden: { y: '110%', opacity: 0 },
+const lineReveal = {
+  hidden: { y: '105%', opacity: 0 },
   visible: (i: number) => ({
     y: '0%',
     opacity: 1,
-    transition: { duration: 0.72, delay: 0.1 * i, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.65, delay: 0.09 * i, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
 
 export const LandingPage: React.FC = () => {
   const { isAuthenticated, sessionVerified } = useAuthStore();
   const canEnterWorkspace = isAuthenticated && sessionVerified;
-  const [wordIndex, setWordIndex] = useState(0);
 
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-    }, 2600);
-    return () => clearInterval(id);
-  }, []);
+  const scaleX = useSpring(scrollYProgress, { stiffness: 150, damping: 24 });
 
   return (
-    <div className="min-h-screen bg-[#0c0b0a] text-[#faf8f3] flex flex-col relative selection:bg-[#e56348]/30 selection:text-white">
-      {/* Live interactive 60fps constellation & morphing aurora canvas */}
-      <CreativeMotionCanvas theme="vermilion" />
+    <div className="min-h-screen bg-[#FBFBF8] text-[#18181B] flex flex-col relative selection:bg-[#1E3A8A] selection:text-white">
+      <EditorialMotionBackdrop accent="cobalt" />
 
-      {/* Glowing scroll progress hairline */}
+      {/* Crisp terracotta reading progress rule */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#e56348] via-[#f0c05a] to-[#e56348] origin-left z-[60] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-[#EA580C] origin-left z-[60] pointer-events-none"
       />
 
       <div className="relative z-10 flex flex-col min-h-screen">
         <PublicNavbar />
 
         <main className="flex-1">
-          {/* ================= CREATIVE ANIMATED HERO ================= */}
-          <section className="relative min-h-[calc(100vh-72px)] flex items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 w-full">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                {/* Left 7 cols: Kinetic Brand Typography + Entrance CTAs */}
+          {/* ================= DAYLIGHT TACTILE HERO ================= */}
+          <section className="relative">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 lg:pt-20 lg:pb-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+                {/* Left 7 cols */}
                 <div className="lg:col-span-7 space-y-7">
                   <motion.div
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.18em] text-[#f0c05a]"
+                    transition={{ duration: 0.45 }}
+                    className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#18181B]"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#e56348]" />
-                    <span>UPSC NewsHub · Civil Services Platform</span>
+                    <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
+                    <span>UPSC Civil Services Portal</span>
                   </motion.div>
 
-                  <h1 className="font-serif font-bold text-4xl sm:text-5xl lg:text-[4.1rem] leading-[1.06] tracking-[-0.02em]">
+                  <h1 className="font-serif font-bold text-4xl sm:text-5xl lg:text-[3.95rem] leading-[1.07] tracking-[-0.02em] text-[#18181B]">
                     <span className="block overflow-hidden pb-1">
                       <motion.span
-                        className="block text-[#faf8f3]"
+                        className="block"
                         custom={0}
-                        variants={headlineLine}
+                        variants={lineReveal}
                         initial="hidden"
                         animate="visible"
                       >
-                        Prepare with clarity,
+                        A quiet desk for
                       </motion.span>
                     </span>
                     <span className="block overflow-hidden pb-1">
                       <motion.span
-                        className="block kinetic-shimmer-text italic font-semibold"
+                        className="block"
                         custom={1}
-                        variants={headlineLine}
+                        variants={lineReveal}
                         initial="hidden"
                         animate="visible"
                       >
-                        not chaos.
+                        aspirants who{' '}
+                        <span className="relative inline-block italic text-[#1E3A8A]">
+                          {/* Animated saffron highlighter brush sweep */}
+                          <motion.span
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ originX: 0 }}
+                            className="absolute left-0 right-0 bottom-1 h-3.5 sm:h-4 bg-[#FED7AA] -z-10 rounded-sm"
+                            aria-hidden="true"
+                          />
+                          prepare deeply.
+                        </span>
                       </motion.span>
                     </span>
                   </h1>
 
-                  {/* Morphing animated word accent */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.24 }}
-                    className="flex items-center gap-3 text-lg sm:text-xl font-medium text-[#cbc3b4]"
-                  >
-                    <span>A private UPSC desk that is</span>
-                    <span className="relative inline-flex h-8 min-w-[140px] items-center overflow-hidden">
-                      <AnimatePresence mode="wait">
-                        <motion.span
-                          key={ROTATING_WORDS[wordIndex]}
-                          initial={{ y: 24, opacity: 0, filter: 'blur(4px)' }}
-                          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                          exit={{ y: -24, opacity: 0, filter: 'blur(4px)' }}
-                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                          className="font-serif italic font-bold text-[#f0c05a]"
-                        >
-                          {ROTATING_WORDS[wordIndex]}
-                        </motion.span>
-                      </AnimatePresence>
-                    </span>
-                  </motion.div>
-
                   <motion.p
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.32 }}
-                    className="text-base sm:text-lg text-[#9e9689] leading-relaxed max-w-xl"
+                    transition={{ duration: 0.5, delay: 0.25 }}
+                    className="text-base sm:text-lg text-[#3F3F46] leading-relaxed max-w-xl"
                   >
-                    Step into a dedicated space built for India&apos;s Civil Services aspirants.
-                    Sign in to access your private study desk, keep your daily preparation
-                    disciplined, and leave every distraction outside.
+                    UPSC NewsHub is a private, distraction-free study platform built for India&apos;s
+                    Civil Services journey. Sign in to step inside your dedicated workspace.
                   </motion.p>
 
-                  {/* Primary Action Buttons */}
+                  {/* Crisp Swiss-Editorial Tactile Action Buttons */}
                   <motion.div
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.4 }}
-                    className="flex flex-wrap items-center gap-4 pt-2"
+                    transition={{ duration: 0.5, delay: 0.34 }}
+                    className="flex flex-wrap items-center gap-4 pt-1"
                   >
-                    <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                      <Link
-                        to="/login"
-                        className="btn-sheen group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#b83b24] via-[#d14b32] to-[#e06343] text-white font-semibold text-sm shadow-[0_14px_34px_-10px_rgba(229,99,72,0.75)] transition-all"
-                      >
-                        <LogIn className="w-4 h-4" />
-                        <span>Login to Enter</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                    </motion.div>
+                    <Link
+                      to="/login"
+                      className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#1E3A8A] hover:bg-[#172E6E] text-white font-bold text-sm border-2 border-[#18181B] shadow-[5px_5px_0px_#18181B] hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#18181B] transition-all"
+                    >
+                      <LogIn className="w-4 h-4" />
+                      <span>Login to Workspace</span>
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
 
-                    <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                      <Link
-                        to={canEnterWorkspace ? '/dashboard' : '/register'}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-[#f0c05a]/55 text-[#faf8f3] font-semibold text-sm backdrop-blur-md transition-all"
-                      >
-                        <span>{canEnterWorkspace ? 'Open Workspace' : 'Create Free Account'}</span>
-                      </Link>
-                    </motion.div>
+                    <Link
+                      to={canEnterWorkspace ? '/dashboard' : '/register'}
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#F2EFE8] text-[#18181B] font-bold text-sm border-2 border-[#18181B] shadow-[5px_5px_0px_#18181B] hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#18181B] transition-all"
+                    >
+                      <span>{canEnterWorkspace ? 'Open Dashboard' : 'Create Free Account'}</span>
+                    </Link>
 
                     <Link
                       to="/about"
-                      className="inline-flex items-center gap-1.5 px-2 py-3 text-sm font-medium text-[#a39c90] hover:text-[#f0c05a] transition-colors"
+                      className="inline-flex items-center gap-1 px-2 py-2 text-sm font-bold text-[#1E3A8A] hover:text-[#EA580C] underline underline-offset-4 transition-colors"
                     >
                       <span>About us</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </motion.div>
 
-                  {/* Subtle interactive hint */}
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.85, duration: 0.6 }}
-                    className="font-mono text-[11px] text-[#6d665c] pt-2"
+                    transition={{ delay: 0.75, duration: 0.5 }}
+                    className="font-mono text-[11px] text-[#71717A] pt-2"
                   >
-                    Tip: Move or click anywhere on the canvas to interact with the constellation.
+                    Tip: Click the stacked folio cards on the right to flip through, or click empty paper to stamp.
                   </motion.p>
                 </div>
 
-                {/* Right 5 cols: Creative 3D Mouse-Tilting Kinetic Astrolabe Sculpture */}
+                {/* Right 5 cols: Interactive Physical Stacked Folio Deck */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="lg:col-span-5 flex items-center justify-center"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="lg:col-span-5"
                 >
-                  <KineticAstrolabe
-                    theme="vermilion"
-                    size="lg"
-                    captionTop="CIVIL SERVICES"
-                    captionBottom="NEWSHUB"
-                  />
+                  <InteractiveFolioDeck />
                 </motion.div>
               </div>
             </div>
           </section>
 
-          {/* ================= KINETIC MARQUEE RIBBON ================= */}
-          <div className="border-y border-white/10 bg-[#141311]/70 backdrop-blur-md py-3.5 overflow-hidden select-none">
+          {/* ================= BOLD INK MARQUEE STRIP ================= */}
+          <div className="border-y-2 border-[#18181B] bg-[#18181B] text-[#FBFBF8] py-3.5 overflow-hidden select-none">
             <div className="animate-editorial-marquee">
-              {[...MARQUEE_PILLARS, ...MARQUEE_PILLARS].map((item, idx) => (
+              {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
                 <span
                   key={`${item}-${idx}`}
-                  className="inline-flex items-center gap-5 px-6 font-mono text-xs uppercase tracking-[0.18em] text-[#b8b1a5]"
+                  className="inline-flex items-center gap-6 px-6 font-mono text-xs font-bold uppercase tracking-[0.2em]"
                 >
                   <span>{item}</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f0c05a]" aria-hidden="true" />
+                  <span className="w-2 h-2 rotate-45 bg-[#EA580C]" aria-hidden="true" />
                 </span>
               ))}
             </div>
           </div>
 
-          {/* ================= VISION / ABOUT PREVIEW ================= */}
-          <section id="vision" className="max-w-7xl mx-auto px-4 sm:px-6 py-24">
+          {/* ================= STORY / ABOUT PREVIEW ================= */}
+          <section id="story" className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.5 }}
               className="max-w-2xl mb-14"
             >
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#f0c05a] font-semibold mb-3">
-                The Philosophy
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#EA580C] mb-2">
+                Why UPSC NewsHub
               </p>
-              <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#faf8f3] tracking-tight leading-tight">
-                A quiet entrance to a focused UPSC preparation space.
+              <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#18181B] tracking-tight leading-tight">
+                A thoughtful front door to your private preparation workspace.
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {STORY_PILLARS.map((item, idx) => (
-                <SpotlightPillarCard
-                  key={item.index}
-                  icon={item.icon}
-                  index={item.index}
-                  title={item.title}
-                  body={item.body}
-                  delay={idx * 0.12}
-                />
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {STORY_CARDS.map((card, i) => {
+                const Icon = card.icon;
+                return (
+                  <motion.article
+                    key={card.number}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    whileHover={{ y: -6 }}
+                    className="bg-white rounded-2xl border-2 border-[#18181B] shadow-[6px_6px_0px_#18181B] p-7 flex flex-col justify-between space-y-6 transition-transform"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div
+                        className={`w-11 h-11 rounded-xl border-2 border-[#18181B] flex items-center justify-center ${card.accent}`}
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#F2EFE8] border border-[#18181B]/20 text-[#18181B]">
+                        {card.number} · {card.tag}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <h3 className="font-serif font-bold text-2xl text-[#18181B] leading-snug">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm text-[#52525B] leading-relaxed">{card.body}</p>
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
           </section>
 
-          {/* ================= ANIMATED BEAM CTA GATE ================= */}
-          <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-24">
+          {/* ================= BOLD ROYAL BLUE INVITATION BANNER ================= */}
+          <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6 }}
-              className="animated-beam-border rounded-3xl p-[1.5px] shadow-[0_24px_70px_-24px_rgba(229,99,72,0.45)]"
+              transition={{ duration: 0.55 }}
+              className="rounded-3xl bg-[#1E3A8A] text-[#FBFBF8] border-2 border-[#18181B] shadow-[10px_10px_0px_#18181B] p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
             >
-              <div className="relative z-10 rounded-[22.5px] bg-[#131210]/95 backdrop-blur-xl px-8 py-12 sm:px-14 sm:py-16 text-center space-y-6">
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#f0c05a]">
-                  Members Workspace
+              <div className="space-y-3 max-w-2xl">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#FED7AA]">
+                  Members Desk
                 </p>
-                <h2 className="font-serif font-bold text-3xl sm:text-4xl text-[#faf8f3] max-w-2xl mx-auto leading-tight">
-                  Ready to step inside your personal study desk?
+                <h2 className="font-serif font-bold text-3xl sm:text-4xl leading-tight">
+                  Ready to step inside your private UPSC study space?
                 </h2>
-                <p className="text-sm sm:text-base text-[#9e9689] max-w-xl mx-auto leading-relaxed">
-                  All daily resources, tools, and personal workspace features stay securely inside
-                  behind your login.
+                <p className="text-sm sm:text-base text-[#DBEAFE] leading-relaxed">
+                  All daily material and personal preparation tools stay cleanly inside behind your
+                  account login.
                 </p>
+              </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                  <Link
-                    to="/login"
-                    className="btn-sheen inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#b83b24] to-[#e06343] text-white font-semibold text-sm shadow-[0_12px_28px_-8px_rgba(229,99,72,0.7)]"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    <span>Login</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-[#faf8f3] font-semibold text-sm transition-colors"
-                  >
-                    <span>Create Account</span>
-                  </Link>
-                </div>
+              <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#DC4C06] text-white font-bold text-sm border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Login</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FBFBF8] hover:bg-[#F2EFE8] text-[#18181B] font-bold text-sm border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+                >
+                  <span>Create Account</span>
+                </Link>
               </div>
             </motion.div>
           </section>
         </main>
 
-        {/* ================= MINIMAL FOOTER ================= */}
-        <footer className="border-t border-white/10 bg-[#0c0b0a]/80 backdrop-blur-md">
+        {/* ================= CLEAN FOOTER ================= */}
+        <footer className="border-t-2 border-[#18181B] bg-[#F2EFE8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <BrandMark variant="dark" />
-            <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#9e9689]">
-              <Link to="/" className="hover:text-[#faf8f3] transition-colors">
+            <BrandMark variant="light" />
+            <div className="flex flex-wrap items-center gap-6 text-xs font-bold text-[#3F3F46]">
+              <Link to="/" className="hover:text-[#1E3A8A] transition-colors">
                 Home
               </Link>
-              <Link to="/about" className="hover:text-[#faf8f3] transition-colors">
+              <Link to="/about" className="hover:text-[#1E3A8A] transition-colors">
                 About
               </Link>
-              <Link to="/login" className="hover:text-[#faf8f3] transition-colors">
+              <Link to="/login" className="hover:text-[#1E3A8A] transition-colors">
                 Login
               </Link>
-              <Link to="/register" className="hover:text-[#faf8f3] transition-colors">
+              <Link to="/register" className="hover:text-[#1E3A8A] transition-colors">
                 Sign Up
               </Link>
             </div>
