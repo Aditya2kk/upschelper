@@ -84,8 +84,8 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({ selectedDate, onSelect,
 
   return (
     <div
-      style={{ backgroundColor: '#171614' }}
-      className="border border-indigo-500/40 rounded-3xl p-4 sm:p-5 w-full max-w-sm shadow-2xl shadow-black ring-1 ring-white/10 relative z-50"
+      style={{ backgroundColor: '#FBFBF8' }}
+      className="workspace-editorial border-2 border-[#18181B] rounded-2xl p-4 sm:p-5 w-full max-w-sm shadow-[8px_8px_0px_#18181B] relative z-50 text-[#18181B]"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Header */}
@@ -720,14 +720,14 @@ export const NewsFeed: React.FC = () => {
 
       {/* ─── FULL ARTICLE READER MODAL ───────────────────────── */}
       {readingArticle && createPortal(
-        <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-md">
+        <div className="workspace-editorial fixed inset-0 z-[999999] flex items-center justify-center p-4 md:p-6 bg-black/55 backdrop-blur-sm">
           {/* Backdrop Click Dismiss */}
           <div className="absolute inset-0 bg-transparent cursor-pointer" onClick={handleCloseArticle} />
 
           {/* Reader Panel */}
           <div
-            style={{ backgroundColor: '#141311' }}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-3xl border border-indigo-500/50 shadow-2xl shadow-black ring-1 ring-white/10 flex flex-col overflow-hidden bg-slate-950 text-white"
+            style={{ backgroundColor: '#FBFBF8' }}
+            className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-2xl border-2 border-[#18181B] shadow-[10px_10px_0px_#18181B] flex flex-col overflow-hidden bg-slate-950 text-[#18181B]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Bar */}

@@ -49,10 +49,10 @@ const SessionBootVerifier: React.FC = () => {
 };
 
 const SessionCheckScreen: React.FC = () => (
-  <div className="min-h-screen bg-[#111110] text-[#f2efe9] flex items-center justify-center p-6">
+  <div className="min-h-screen bg-[#FBFBF8] text-[#18181B] flex items-center justify-center p-6">
     <div className="flex flex-col items-center gap-3 text-center">
-      <div className="w-7 h-7 border-2 border-[#e5b967]/30 border-t-[#e5b967] rounded-full animate-spin" />
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9c9487]">
+      <div className="w-7 h-7 border-2 border-[#1E3A8A]/25 border-t-[#1E3A8A] rounded-full animate-spin" />
+      <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#52525B]">
         Verifying session...
       </p>
     </div>

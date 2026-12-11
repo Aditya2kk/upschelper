@@ -85,17 +85,17 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 md:p-6 overflow-y-auto">
+    <div className="workspace-editorial fixed inset-0 z-[999999] flex items-center justify-center p-4 md:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity animate-in fade-in"
+        className="fixed inset-0 bg-black/55 backdrop-blur-sm transition-opacity animate-in fade-in"
         onClick={onClose}
       />
 
       {/* Modal Card */}
       <div
-        style={{ backgroundColor: '#141311' }}
-        className="relative w-full max-w-xl rounded-3xl border border-indigo-500/30 shadow-2xl shadow-black ring-1 ring-white/10 p-6 md:p-8 space-y-6 animate-in zoom-in-95 duration-200"
+        style={{ backgroundColor: '#FBFBF8' }}
+        className="relative w-full max-w-xl rounded-2xl border-2 border-[#18181B] shadow-[9px_9px_0px_#18181B] p-6 md:p-8 space-y-6 animate-in zoom-in-95 duration-200 text-[#18181B]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

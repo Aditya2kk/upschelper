@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Trash2, ExternalLink, Sparkles } from 'lucide-react';
+import { Bookmark, Trash2, FileSearch } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export const SavedArticles: React.FC = () => {
@@ -27,36 +27,52 @@ export const SavedArticles: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-2">
-          <Bookmark className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] font-mono text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A] mb-3">
+          <Bookmark className="w-3.5 h-3.5 text-[#EA580C]" />
           <span>Personal Library</span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Saved Articles & Notes</h1>
-        <p className="text-sm text-slate-400 mt-1">Review your bookmarked articles and AI summaries for revision.</p>
+        <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#18181B] tracking-tight">
+          Saved Articles &amp; Notes
+        </h1>
+        <p className="text-sm text-[#52525B] mt-1">
+          Review your bookmarked articles and research summaries for revision.
+        </p>
       </div>
 
       <div className="space-y-4">
         {savedList.map((item) => (
-          <div key={item.id} className="glass-panel p-5 rounded-2xl border border-slate-800 flex items-center justify-between gap-4">
+          <div
+            key={item.id}
+            className="bg-white p-5 rounded-2xl border-2 border-[#18181B] shadow-[5px_5px_0px_#18181B] hover:-translate-y-0.5 transition-all flex items-center justify-between gap-4"
+          >
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-[#EFF6FF] text-[#1E3A8A] border border-[#1E3A8A]/30">
                   {item.gsPaper}
                 </span>
-                <span className="text-xs text-slate-400">{item.sourceName} • Saved on {item.savedAt}</span>
+                <span className="text-xs text-[#52525B] font-medium">
+                  {item.sourceName} · Saved on {item.savedAt}
+                </span>
               </div>
-              <h3 className="font-bold text-white text-base leading-snug">{item.title}</h3>
+              <h3 className="font-serif font-bold text-[#18181B] text-base sm:text-lg leading-snug">
+                {item.title}
+              </h3>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
+                type="button"
                 onClick={() => navigate(`/ai/analysis/${item.id}`)}
-                className="p-2.5 rounded-xl bg-purple-500/20 text-purple-300 hover:bg-purple-500/30 transition-colors"
-                title="View AI Analysis"
+                className="p-2.5 rounded-xl bg-[#EFF6FF] text-[#1E3A8A] border border-[#1E3A8A]/30 hover:bg-[#1E3A8A] hover:text-white transition-colors"
+                title="View Analysis"
               >
-                <Sparkles className="w-4 h-4" />
+                <FileSearch className="w-4 h-4" />
               </button>
-              <button className="p-2.5 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
+              <button
+                type="button"
+                className="p-2.5 rounded-xl text-[#52525B] hover:text-[#DC2626] hover:bg-[#FEF2F2] border border-transparent hover:border-[#DC2626]/30 transition-colors"
+                title="Remove Bookmark"
+              >
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>

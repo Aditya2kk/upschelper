@@ -75,8 +75,8 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({ selectedDate, onSelect,
 
   return (
     <div
-      style={{ backgroundColor: '#171614' }}
-      className="border border-indigo-500/40 rounded-3xl p-4 sm:p-6 w-full max-w-sm shadow-2xl shadow-black ring-1 ring-white/10 relative z-50"
+      style={{ backgroundColor: '#FBFBF8' }}
+      className="workspace-editorial border-2 border-[#18181B] rounded-2xl p-4 sm:p-6 w-full max-w-sm shadow-[8px_8px_0px_#18181B] relative z-50 text-[#18181B]"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Header */}
@@ -566,8 +566,8 @@ export const NewspaperLibrary: React.FC = () => {
       {readingPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            style={{ backgroundColor: '#141311' }}
-            className="w-full max-w-6xl h-[94vh] sm:h-[92vh] rounded-2xl border border-slate-700 shadow-2xl flex flex-col overflow-hidden ring-1 ring-white/10"
+            style={{ backgroundColor: '#FBFBF8' }}
+            className="workspace-editorial w-full max-w-6xl h-[94vh] sm:h-[92vh] rounded-2xl border-2 border-[#18181B] shadow-[10px_10px_0px_#18181B] flex flex-col overflow-hidden text-[#18181B]"
           >
             {/* Modal Header */}
             <div className="px-4 sm:px-5 py-3 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-3">
