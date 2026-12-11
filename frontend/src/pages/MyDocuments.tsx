@@ -578,7 +578,7 @@ export const MyDocuments: React.FC = () => {
         {/* Right: AI Q&A Console */}
         <div className="lg:col-span-2 space-y-4">
           {selectedDoc ? (
-            <div className="glass-panel p-5 rounded-3xl border border-indigo-500/30 bg-gradient-to-b from-slate-900/90 to-slate-950/90 space-y-5">
+            <div className="bg-white p-5 rounded-2xl border-2 border-[#18181B] shadow-[6px_6px_0px_#18181B] space-y-5">
               
               {/* Active Document Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">

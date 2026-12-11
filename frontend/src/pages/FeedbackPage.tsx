@@ -70,18 +70,18 @@ export const FeedbackPage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-200">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/80 p-8 border border-indigo-500/30 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Continuous Improvement & Aspirant Feedback</span>
+      {/* Header Banner (Daylight Swiss-Editorial) */}
+      <div className="relative overflow-hidden rounded-2xl bg-white p-6 sm:p-8 border-2 border-[#18181B] shadow-[7px_7px_0px_#18181B]">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#EA580C]" aria-hidden="true" />
+        <div className="relative z-10 space-y-3 pt-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#FFF7ED] border border-[#EA580C]/35 text-[#C2410C] font-mono text-[11px] font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-[#EA580C]" />
+            <span>Continuous Improvement &amp; Aspirant Feedback</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#18181B] tracking-tight">
             Report a Glitch or Suggest an Improvement
           </h1>
-          <p className="text-slate-400 text-sm max-w-2xl leading-relaxed">
+          <p className="text-[#52525B] text-sm max-w-2xl leading-relaxed">
             Found an issue, a cut-off card, or have an idea to make UPSC preparation easier? Let us know below. The development and administrative team reviews every submission.
           </p>
         </div>

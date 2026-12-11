@@ -410,21 +410,21 @@ export const NewsFeed: React.FC = () => {
 
       {/* ─── Real-Time Breaking News Ticker ──────────────── */}
       {breakingNewsItems.length > 0 && (
-        <div className="rounded-2xl bg-gradient-to-r from-rose-950/40 via-indigo-950/40 to-slate-900 border border-rose-500/20 p-3.5 flex items-center gap-3 shadow-lg">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold uppercase tracking-wider shrink-0 shadow-sm">
+        <div className="rounded-xl bg-white border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] p-3.5 flex items-center gap-3">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EA580C] text-white font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
             <Zap className="w-3.5 h-3.5 fill-white" />
             <span>Breaking</span>
           </div>
-          <div className="flex-1 overflow-x-auto no-scrollbar flex items-center gap-6 text-xs text-slate-200">
+          <div className="flex-1 overflow-x-auto no-scrollbar flex items-center gap-6 text-xs text-[#18181B]">
             {breakingNewsItems.map((item, idx) => (
               <button
                 key={item.id || idx}
                 onClick={() => handleOpenArticle(item)}
-                className="hover:text-rose-300 text-left shrink-0 max-w-sm md:max-w-md truncate flex items-center gap-2 transition-colors group"
+                className="hover:text-[#1E3A8A] text-left shrink-0 max-w-sm md:max-w-md truncate flex items-center gap-2 transition-colors group"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-400 group-hover:scale-125 transition-transform" />
-                <span className="font-semibold truncate">{item.title}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{item.source}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] group-hover:scale-125 transition-transform" />
+                <span className="font-bold truncate">{item.title}</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#F2EFE8] text-[#52525B] border border-[#18181B]/15">{item.source}</span>
               </button>
             ))}
           </div>

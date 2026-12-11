@@ -450,43 +450,43 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-200">
-      {/* ─── Admin Command Banner ─────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-950/80 via-slate-900 to-indigo-950/80 p-8 border border-amber-500/30 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-3">
+      {/* ─── Admin Command Banner (Daylight Swiss-Editorial) ─────────────────────────────── */}
+      <div className="relative overflow-hidden rounded-2xl bg-white p-6 sm:p-8 border-2 border-[#18181B] shadow-[7px_7px_0px_#18181B]">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#14532D]" aria-hidden="true" />
+        <div className="relative z-10 space-y-3 pt-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5 shadow-sm">
+            <span className="px-3 py-1 rounded-md font-mono text-[11px] font-bold uppercase tracking-wider bg-[#F0FDF4] text-[#14532D] border border-[#14532D]/35 flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" />
               RESTRICTED ACCESS · SYSTEM ADMINISTRATOR CONSOLE
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-900 border border-slate-800 text-slate-400">
+            <span className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#F2EFE8] border border-[#18181B]/20 text-[#3F3F46]">
               Session: {currentAdmin?.email || 'admin@upscnewshub.ai'}
             </span>
           </div>
 
-          <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-            Administrator Security, Telemetry & Multi-Channel Control Hub
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#18181B] tracking-tight">
+            Administrator Security, Telemetry &amp; Multi-Channel Control Hub
           </h1>
-          <p className="text-slate-300 text-xs md:text-sm max-w-3xl leading-relaxed">
+          <p className="text-[#52525B] text-xs md:text-sm max-w-3xl leading-relaxed">
             Live telemetry of the last 20 user authentication sessions, client IP tracking, multi-channel Telegram newspaper ingestion pipelines, and student glitch reports.
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <p className="text-[10px] text-slate-400 uppercase font-semibold">Last 20 Login Sessions</p>
-              <p className="text-lg font-black text-white mt-0.5">{loginHistory.length || 20} Active Logs</p>
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15">
+              <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Last 20 Login Sessions</p>
+              <p className="text-lg font-black text-[#18181B] mt-0.5">{loginHistory.length || 20} Active Logs</p>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <p className="text-[10px] text-slate-400 uppercase font-semibold">User Reports & Bugs</p>
-              <p className="text-lg font-black text-amber-400 mt-0.5">{feedbackList.length}</p>
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15">
+              <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">User Reports &amp; Bugs</p>
+              <p className="text-lg font-black text-[#EA580C] mt-0.5">{feedbackList.length}</p>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <p className="text-[10px] text-slate-400 uppercase font-semibold">Telegram Channels</p>
-              <p className="text-lg font-black text-indigo-400 mt-0.5">{telegramChannels.length}</p>
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15">
+              <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Telegram Channels</p>
+              <p className="text-lg font-black text-[#1E3A8A] mt-0.5">{telegramChannels.length}</p>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <p className="text-[10px] text-slate-400 uppercase font-semibold">Telemetry Security</p>
-              <p className="text-xs font-black text-emerald-400 mt-1 flex items-center gap-1">
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15">
+              <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Telemetry Security</p>
+              <p className="text-xs font-black text-[#14532D] mt-1 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> 100% VERIFIED
               </p>
             </div>
@@ -1081,7 +1081,7 @@ export const AdminDashboard: React.FC = () => {
       {activeTab === 'INGESTION' && (
         <div className="space-y-8">
           {/* Smart Deduplication Architecture Card */}
-          <div className="glass-panel p-6 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-slate-900 to-purple-950/40 space-y-4">
+          <div className="bg-white p-6 rounded-2xl border-2 border-[#18181B] shadow-[5px_5px_0px_#18181B] space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div className="p-3 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 shrink-0">

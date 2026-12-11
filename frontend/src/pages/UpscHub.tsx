@@ -410,72 +410,72 @@ export const UpscHub: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-200">
-      {/* ─── Hero Command Banner ─────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/90 via-slate-900 to-purple-950/90 p-8 border border-indigo-500/30 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 space-y-4">
+      {/* ─── Hero Command Banner (Daylight Swiss-Editorial) ─────────────────────────────── */}
+      <div className="relative overflow-hidden rounded-2xl bg-white p-6 sm:p-8 border-2 border-[#18181B] shadow-[7px_7px_0px_#18181B]">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#1E3A8A]" aria-hidden="true" />
+        <div className="relative z-10 space-y-4 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
-              <GraduationCap className="w-4 h-4 text-indigo-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#EFF6FF] border border-[#1E3A8A]/30 text-[#1E3A8A] font-mono text-[11px] font-bold uppercase tracking-wider">
+              <GraduationCap className="w-4 h-4 text-[#EA580C]" />
               <span>UPSC CSE Exam Master Suite</span>
             </div>
 
-            <div className="flex items-center gap-2 text-xs">
-              <span className="px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-                🎯 Target: <strong>CSE 2026 / 2027</strong>
+            <div className="flex items-center gap-2 text-xs flex-wrap">
+              <span className="px-3 py-1 rounded-lg bg-[#F2EFE8] border border-[#18181B]/20 text-[#18181B] font-medium">
+                Target: <strong>CSE 2026 / 2027</strong>
               </span>
-              <span className="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
-                ⚡ Live Syllabus-Mapped
+              <span className="px-3 py-1 rounded-lg bg-[#F0FDF4] text-[#14532D] border border-[#14532D]/30 font-bold">
+                Live Syllabus-Mapped
               </span>
             </div>
           </div>
 
-          <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+          <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#18181B] tracking-tight">
             UPSC Preparation Command Hub
           </h1>
-          <p className="text-slate-300 text-xs md:text-sm max-w-3xl leading-relaxed">
+          <p className="text-[#52525B] text-xs md:text-sm max-w-3xl leading-relaxed">
             Turn daily current affairs into exam-ready answers. Solve high-yield Prelims MCQs, study 15-marker Mains structural frameworks, analyze strategic Places in News, and master balanced interview perspectives.
           </p>
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400">
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15 flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-[#1E3A8A] text-white shrink-0">
                 <Target className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Prelims Drill</p>
-                <p className="text-xs font-bold text-white">Daily High-Yield MCQs</p>
+                <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Prelims Drill</p>
+                <p className="text-xs font-bold text-[#18181B]">Daily High-Yield MCQs</p>
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15 flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-[#EA580C] text-white shrink-0">
                 <PenTool className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Mains Writing</p>
-                <p className="text-xs font-bold text-white">3-Tier Frameworks</p>
+                <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Mains Writing</p>
+                <p className="text-xs font-bold text-[#18181B]">3-Tier Frameworks</p>
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15 flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-[#14532D] text-white shrink-0">
                 <Compass className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Places In News</p>
-                <p className="text-xs font-bold text-white">Chokepoints & Seas</p>
+                <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Places In News</p>
+                <p className="text-xs font-bold text-[#18181B]">Chokepoints &amp; Seas</p>
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+            <div className="p-3.5 rounded-xl bg-[#FBFBF8] border-2 border-[#18181B]/15 flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-[#18181B] text-white shrink-0">
                 <Scale className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Law & Verdicts</p>
-                <p className="text-xs font-bold text-white">Articles & SC Cases</p>
+                <p className="font-mono text-[10px] text-[#52525B] uppercase font-bold">Law &amp; Verdicts</p>
+                <p className="text-xs font-bold text-[#18181B]">Articles &amp; SC Cases</p>
               </div>
             </div>
           </div>
