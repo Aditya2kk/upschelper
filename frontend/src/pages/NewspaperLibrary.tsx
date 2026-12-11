@@ -75,7 +75,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({ selectedDate, onSelect,
 
   return (
     <div
-      style={{ backgroundColor: '#0f172a' }}
+      style={{ backgroundColor: '#171614' }}
       className="border border-indigo-500/40 rounded-3xl p-4 sm:p-6 w-full max-w-sm shadow-2xl shadow-black ring-1 ring-white/10 relative z-50"
       onClick={(e) => e.stopPropagation()}
     >
@@ -566,7 +566,7 @@ export const NewspaperLibrary: React.FC = () => {
       {readingPaper && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            style={{ backgroundColor: '#0f172a' }}
+            style={{ backgroundColor: '#141311' }}
             className="w-full max-w-6xl h-[94vh] sm:h-[92vh] rounded-2xl border border-slate-700 shadow-2xl flex flex-col overflow-hidden ring-1 ring-white/10"
           >
             {/* Modal Header */}

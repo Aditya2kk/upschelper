@@ -309,7 +309,7 @@ export const HomeDashboard: React.FC = () => {
           <div className="absolute inset-0 bg-transparent cursor-pointer" onClick={() => setReadingArticle(null)} />
 
           <div
-            style={{ backgroundColor: '#0b0f19' }}
+            style={{ backgroundColor: '#141311' }}
             className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-3xl border border-indigo-500/50 shadow-2xl shadow-black ring-1 ring-white/10 flex flex-col overflow-hidden bg-slate-950 text-white"
             onClick={(e) => e.stopPropagation()}
           >

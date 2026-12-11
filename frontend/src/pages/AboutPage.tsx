@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PublicNavbar } from '../components/PublicNavbar';
+import { AnimatedEditorialBackdrop } from '../components/AnimatedEditorialBackdrop';
 import { useAuthStore } from '../store/authStore';
 
 const PRINCIPLES = [
@@ -60,7 +61,9 @@ export const AboutPage: React.FC = () => {
   const { isAuthenticated } = useAuthStore();
 
   return (
-    <div className="min-h-screen paper-grain text-[#141311] flex flex-col">
+    <div className="min-h-screen bg-[#f7f4ed] text-[#141311] flex flex-col relative">
+      <AnimatedEditorialBackdrop accent="vermilion" />
+      <div className="relative z-10 flex flex-col min-h-screen">
       <PublicNavbar />
 
       <main className="flex-1">
@@ -215,6 +218,7 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
       </main>
+      </div>
     </div>
   );
 };

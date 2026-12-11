@@ -94,7 +94,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
       {/* Modal Card */}
       <div
-        style={{ backgroundColor: '#090d16' }}
+        style={{ backgroundColor: '#141311' }}
         className="relative w-full max-w-xl rounded-3xl border border-indigo-500/30 shadow-2xl shadow-black ring-1 ring-white/10 p-6 md:p-8 space-y-6 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >

@@ -35,7 +35,7 @@ const categoryColors: Record<string, string> = {
   'DEFENCE': 'bg-red-500/15 text-red-400 border-red-500/30',
   'GEOPOLITICS': 'bg-orange-500/15 text-orange-400 border-orange-500/30',
   'IR': 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-  'GOVERNANCE': 'bg-violet-500/15 text-violet-400 border-violet-500/30',
+  'GOVERNANCE': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
   'SOCIETY': 'bg-pink-500/15 text-pink-400 border-pink-500/30',
   'AGRICULTURE': 'bg-lime-500/15 text-lime-400 border-lime-500/30',
   'ETHICS': 'bg-rose-500/15 text-rose-400 border-rose-500/30',
@@ -84,7 +84,7 @@ const CalendarPicker: React.FC<CalendarPickerProps> = ({ selectedDate, onSelect,
 
   return (
     <div
-      style={{ backgroundColor: '#0f172a' }}
+      style={{ backgroundColor: '#171614' }}
       className="border border-indigo-500/40 rounded-3xl p-4 sm:p-5 w-full max-w-sm shadow-2xl shadow-black ring-1 ring-white/10 relative z-50"
       onClick={(e) => e.stopPropagation()}
     >
@@ -726,7 +726,7 @@ export const NewsFeed: React.FC = () => {
 
           {/* Reader Panel */}
           <div
-            style={{ backgroundColor: '#0b0f19' }}
+            style={{ backgroundColor: '#141311' }}
             className="relative z-10 w-full max-w-3xl max-h-[90vh] rounded-3xl border border-indigo-500/50 shadow-2xl shadow-black ring-1 ring-white/10 flex flex-col overflow-hidden bg-slate-950 text-white"
             onClick={(e) => e.stopPropagation()}
           >

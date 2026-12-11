@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Outlet, NavLink } from 'react-router-dom';
+import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Sidebar } from '../components/Sidebar';
 import { TopNav } from '../components/TopNav';
 import { LayoutDashboard, Newspaper, Flame, GraduationCap, MessageSquarePlus } from 'lucide-react';
@@ -7,6 +8,7 @@ import { FeedbackModal } from '../components/FeedbackModal';
 
 export const DashboardLayout: React.FC = () => {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const location = useLocation();
 
   const mobileNav = [
     { label: 'Home', path: '/dashboard', icon: LayoutDashboard },
@@ -27,7 +29,14 @@ export const DashboardLayout: React.FC = () => {
       <div className="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
         <TopNav />
         <main className="flex-1 p-3 sm:p-6 md:p-8 max-w-7xl w-full mx-auto overflow-x-hidden">
-          <Outlet />
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 
