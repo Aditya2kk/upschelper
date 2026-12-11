@@ -36,18 +36,61 @@ const ScrollHandler: React.FC = () => {
   return null;
 };
 
+const SessionBootVerifier: React.FC = () => {
+  const { isAuthenticated, sessionVerified, verifySession } = useAuthStore();
+
+  useEffect(() => {
+    if (isAuthenticated && !sessionVerified) {
+      verifySession();
+    }
+  }, [isAuthenticated, sessionVerified, verifySession]);
+
+  return null;
+};
+
+const SessionCheckScreen: React.FC = () => (
+  <div className="min-h-screen bg-[#111110] text-[#f2efe9] flex items-center justify-center p-6">
+    <div className="flex flex-col items-center gap-3 text-center">
+      <div className="w-7 h-7 border-2 border-[#e5b967]/30 border-t-[#e5b967] rounded-full animate-spin" />
+      <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9c9487]">
+        Verifying session...
+      </p>
+    </div>
+  </div>
+);
+
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const { isAuthenticated, sessionVerified, verifySession } = useAuthStore();
+
+  useEffect(() => {
+    if (isAuthenticated && !sessionVerified) {
+      verifySession();
+    }
+  }, [isAuthenticated, sessionVerified, verifySession]);
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+  if (!sessionVerified) {
+    return <SessionCheckScreen />;
   }
   return <>{children}</>;
 };
 
 const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, isAuthenticated } = useAuthStore();
+  const { user, isAuthenticated, sessionVerified, verifySession } = useAuthStore();
+
+  useEffect(() => {
+    if (isAuthenticated && !sessionVerified) {
+      verifySession();
+    }
+  }, [isAuthenticated, sessionVerified, verifySession]);
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+  if (!sessionVerified) {
+    return <SessionCheckScreen />;
   }
   if (user?.role !== 'ADMIN') {
     return <Navigate to="/dashboard" replace />;
@@ -60,6 +103,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ScrollHandler />
+        <SessionBootVerifier />
         <Routes>
           {/* Public Editorial Landing, About & Auth Routes */}
           <Route path="/" element={<LandingPage />} />
