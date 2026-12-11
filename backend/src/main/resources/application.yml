@@ -6,7 +6,8 @@ spring:
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/upscnewshub}
     username: ${DATABASE_USERNAME:postgres}
-    password: ${DATABASE_PASSWORD:postgres}
+    # No default: set DATABASE_PASSWORD in the environment.
+    password: ${DATABASE_PASSWORD:}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -44,6 +45,9 @@ spring:
 # Server
 server:
   port: ${PORT:${APP_PORT:8080}}
+  # Resolve the client IP via Tomcat's RemoteIpValve, which only trusts
+  # X-Forwarded-For from internal proxy addresses (10/8, 172.16/12, 192.168/16, 127/8).
+  forward-headers-strategy: native
   error:
     include-message: always
     include-binding-errors: always
@@ -51,19 +55,25 @@ server:
 # JWT Configuration
 app:
   jwt:
-    secret: ${JWT_SECRET:upsc-newshub-ai-secret-key-for-development-only-change-in-production-must-be-256-bits}
+    # REQUIRED, no default. Must be at least 32 bytes. Validated at startup.
+    secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:900000}
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
   cors:
     allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
   security:
-    admin-secret: ${ADMIN_SECRET:UPSC_ADMIN_2026}
+    # REQUIRED, no default. Validated at startup.
+    admin-secret: ${ADMIN_SECRET:}
+    rate-limit:
+      # Max POST requests per client IP per minute, applied separately to
+      # /api/auth/login and /api/auth/register.
+      auth-requests-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:10}
   storage:
     type: ${STORAGE_TYPE:local}
     local-path: ${STORAGE_LOCAL_PATH:./uploads}
   ai-service:
     url: ${AI_SERVICE_URL:http://localhost:8000}
-    api-key: ${AI_SERVICE_API_KEY:dev-key}
+    api-key: ${AI_SERVICE_API_KEY:}
 
 # Logging
 logging:

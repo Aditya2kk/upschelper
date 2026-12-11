@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { api } from '../services/api';
 import { User } from '../types';
 
 interface AuthState {
@@ -23,6 +24,16 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: () => {
+    const refreshToken = localStorage.getItem('refreshToken');
+    const token = localStorage.getItem('token');
+    if (token || refreshToken) {
+      // Best-effort server-side refresh token revocation before clearing local storage.
+      api.post(
+        '/auth/logout',
+        refreshToken ? { refreshToken } : undefined,
+        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
+      ).catch(() => {});
+    }
     localStorage.removeItem('user');
     localStorage.removeItem('token');
     localStorage.removeItem('refreshToken');

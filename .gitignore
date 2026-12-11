@@ -19,7 +19,11 @@ tsconfig.tsbuildinfo
 .env.*
 !.env.example
 *.session
+*.session-journal
+*.session.json
 telegram_session*
+*session_string*
+gitleaks-report*.json
 *.pem
 *.key
 *.p12

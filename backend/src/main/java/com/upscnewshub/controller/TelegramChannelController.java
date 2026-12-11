@@ -4,6 +4,7 @@ import com.upscnewshub.dto.ApiResponse;
 import com.upscnewshub.entity.TelegramChannelSource;
 import com.upscnewshub.repository.TelegramChannelRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin/channels")
+@PreAuthorize("hasRole('ADMIN')")
 public class TelegramChannelController {
 
     private final TelegramChannelRepository repository;
@@ -43,7 +45,7 @@ public class TelegramChannelController {
         String focus = (String) body.getOrDefault("newspaperFocus", "All Daily Newspapers");
         
         if (channelUrl == null || channelUrl.trim().isEmpty()) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("Channel URL or handle is required"));
+            return ResponseEntity.badRequest().body(ApiResponse.error("Channel URL or handle is required", "BAD_REQUEST", "/api/admin/channels"));
         }
 
         String username = channelUrl
@@ -54,7 +56,7 @@ public class TelegramChannelController {
                 .trim();
 
         if (repository.existsByUsername(username)) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("Channel @" + username + " is already configured."));
+            return ResponseEntity.badRequest().body(ApiResponse.error("Channel @" + username + " is already configured.", "BAD_REQUEST", "/api/admin/channels"));
         }
 
         TelegramChannelSource source = new TelegramChannelSource(name, "https://t.me/" + username, username, focus);

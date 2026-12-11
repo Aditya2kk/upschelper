@@ -1,5 +1,7 @@
 package com.upscnewshub.security;
 
+import com.upscnewshub.config.InvalidSecretsException;
+import com.upscnewshub.config.SecretsValidator;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
@@ -10,26 +12,28 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 @Component
 public class JwtTokenProvider {
 
-    @Value("${app.jwt.secret}")
-    private String jwtSecret;
+    private final SecretKey signingKey;
+    private final long jwtExpirationMs;
 
-    @Value("${app.jwt.expiration-ms}")
-    private long jwtExpirationMs;
+    public JwtTokenProvider(@Value("${app.jwt.secret:}") String jwtSecret,
+                            @Value("${app.jwt.expiration-ms:900000}") long jwtExpirationMs) {
+        // Never pad or derive a weak key: refuse to run with a short or missing secret.
+        List<String> problems = SecretsValidator.jwtSecretProblems(jwtSecret);
+        if (!problems.isEmpty()) {
+            throw new InvalidSecretsException(problems);
+        }
+        this.signingKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        this.jwtExpirationMs = jwtExpirationMs;
+    }
 
     private SecretKey getSigningKey() {
-        byte[] keyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
-        // HMAC-SHA256 requires at least 256 bits (32 bytes)
-        if (keyBytes.length < 32) {
-            byte[] padded = new byte[32];
-            System.arraycopy(keyBytes, 0, padded, 0, keyBytes.length);
-            keyBytes = padded;
-        }
-        return Keys.hmacShaKeyFor(keyBytes);
+        return signingKey;
     }
 
     public String generateToken(Authentication authentication) {

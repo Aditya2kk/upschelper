@@ -34,8 +34,8 @@
 * **Automated Daily Scheduler:** Runs via cron jobs (default 6:30 AM IST) and maintains an indexed JSON archive manifest.
 
 ### 3. 🔐 Enterprise Authentication & Role Management
-* **JWT Authentication:** Access & Refresh token rotation with secure BCrypt password hashing.
-* **Dual Roles:** `ASPIRANT` (standard user access) and `ADMIN` (system diagnostics, user management, and manual ingestion triggers).
+* **JWT Authentication:** Access tokens paired with one-time rotating, SHA-256-hashed refresh tokens (revocable on logout) and BCrypt password hashing.
+* **Dual Roles:** `USER` (standard aspirant access) and `ADMIN` (system diagnostics, user management, feedback triage, and Telegram channel configuration).
 
 ---
 
@@ -65,7 +65,7 @@ graph TD
 | **Database** | PostgreSQL 16+, Flyway DB Migrations |
 | **Cache / Queue** | Redis 7+ |
 | **Telegram Ingestion** | Node.js (v18+), Telegram MTProto API |
-| **AI / RAG** | Document Chunking (400 words / 50 overlap), TF-IDF / Keyword Scoring, Gemini 1.5 Flash |
+| **AI / RAG** | Document Chunking (400 words / 50 overlap), Weighted Keyword Scoring, Gemini 1.5 Flash |
 
 ---
 
@@ -88,9 +88,11 @@ git clone https://github.com/Aditya2kk/upschelper.git
 cd upsc-helper
 ```
 
-Create your local `.env` file from the template:
+Create your local `.env` file from the template and generate required secrets (`DATABASE_PASSWORD`, `JWT_SECRET` of at least 32 bytes, and `ADMIN_SECRET`):
 ```bash
 cp .env.example .env
+# Example secret generation:
+# openssl rand -base64 48
 ```
 
 ---
@@ -139,14 +141,20 @@ npm run fetch
 
 ## 🔒 Security & Environment Variables
 
-| Variable | Description | Default |
+The backend refuses to start if `JWT_SECRET` or `ADMIN_SECRET` is missing, or if `JWT_SECRET` is shorter than 32 bytes. No default secrets or database passwords are shipped.
+
+| Variable | Description | Default / Requirement |
 |---|---|---|
 | `DATABASE_URL` | PostgreSQL JDBC Connection URL | `jdbc:postgresql://localhost:5432/upscnewshub` |
 | `DATABASE_USERNAME` | PostgreSQL Username | `postgres` |
-| `DATABASE_PASSWORD` | PostgreSQL Password | `postgres` |
-| `JWT_SECRET` | 256-bit secret key for JWT signing | *(Set a strong random key in production)* |
-| `ADMIN_SECRET` | Secret key required to register an Admin account | `UPSC_ADMIN_2026` |
+| `DATABASE_PASSWORD` | PostgreSQL Password | **Required** (no default) |
+| `JWT_SECRET` | Secret key for HMAC-SHA256 JWT signing (min 32 bytes) | **Required** (no default) |
+| `ADMIN_SECRET` | Passphrase required to register an `ADMIN` account | **Required** (no default) |
+| `APP_CORS_ORIGINS` | Comma-separated exact allowed origins (`*` rejected) | `http://localhost:5173,http://localhost:3000` |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | Max `POST /api/auth/login` or `/register` requests per IP/min | `10` |
 | `GEMINI_API_KEY` | (Optional) Google Gemini API Key for LLM RAG synthesis | *(Falls back to local synthesis if unset)* |
+
+> **Demo account (local development only):** Flyway seeds one low-privilege demo account (`aspirant@upsc.gov.in`, role `USER`, password `Password123!`) for local evaluation. The seeded demo `ADMIN` account was removed in migration `V4__Remove_Demo_Admin.sql`. Delete or disable the demo `USER` account before any public deployment, and provision administrators via `ADMIN_SECRET` or `scripts/create-admin.mjs`.
 
 ---
 
@@ -156,7 +164,7 @@ npm run fetch
 upsc-helper/
 ├── backend/                  # Spring Boot 3 Java Backend
 │   ├── src/main/java/        # Controllers, Services, Entities, Repositories, Security
-│   └── src/main/resources/   # application.yml, Flyway migrations (V1, V2, V3)
+│   └── src/main/resources/   # application.yml, Flyway migrations (V1–V5)
 ├── frontend/                 # React 18 + TypeScript + Vite SPA
 │   ├── src/pages/            # MyDocuments, AiResearch, NewspaperLibrary, NewsFeed, Admin
 │   ├── src/components/       # TopNav, Sidebar, Common Components

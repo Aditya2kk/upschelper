@@ -12,9 +12,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -33,7 +35,8 @@ public class DocumentService {
     @Value("${app.storage.local-path:./uploads}")
     private String storageBasePath;
 
-    private static final long MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
+    static final long MAX_FILE_SIZE = 50L * 1024 * 1024; // 50 MB
+    private static final byte[] PDF_MAGIC = {'%', 'P', 'D', 'F', '-'};
 
     public DocumentService(DocumentRepository documentRepository,
                            UserRepository userRepository,
@@ -49,18 +52,31 @@ public class DocumentService {
      * in DocumentProcessorService.
      */
     public DocumentDto uploadAndProcessDocument(MultipartFile file, UUID userId) {
-        // 1. Validation
+        // 1. Validation: presence, size (<= 50 MB), extension, Content-Type, and %PDF- magic bytes
         if (file == null || file.isEmpty()) {
             throw new BadRequestException("Please select a valid file to upload.");
         }
 
-        String originalFilename = file.getOriginalFilename();
-        if (originalFilename == null || !originalFilename.toLowerCase().endsWith(".pdf")) {
+        if (file.getSize() > MAX_FILE_SIZE) {
+            throw new MaxUploadSizeExceededException(MAX_FILE_SIZE);
+        }
+
+        String rawFilename = file.getOriginalFilename();
+        String originalFilename = rawFilename == null ? "" : extractBaseFilename(rawFilename);
+        if (originalFilename.isEmpty() || !originalFilename.toLowerCase(Locale.ROOT).endsWith(".pdf")) {
             throw new BadRequestException("Please upload a valid PDF document (.pdf).");
         }
 
-        if (file.getSize() > MAX_FILE_SIZE) {
-            throw new BadRequestException("File size exceeds maximum limit of 50 MB.");
+        String contentType = file.getContentType();
+        String normalizedContentType = contentType == null
+                ? ""
+                : contentType.split(";")[0].trim().toLowerCase(Locale.ROOT);
+        if (!"application/pdf".equals(normalizedContentType)) {
+            throw new BadRequestException("Invalid file type. Only application/pdf documents are accepted.");
+        }
+
+        if (!hasPdfMagicBytes(file)) {
+            throw new BadRequestException("Invalid PDF file: content does not start with a PDF header.");
         }
 
         User user = userRepository.findById(userId)
@@ -76,7 +92,10 @@ public class DocumentService {
             throw new BadRequestException("Could not initialize document storage location.");
         }
 
-        Path targetPath = userDir.resolve(docIdStr + "_" + safeName);
+        Path targetPath = userDir.resolve(docIdStr + "_" + safeName).normalize();
+        if (!targetPath.startsWith(userDir)) {
+            throw new BadRequestException("Invalid document filename.");
+        }
 
         try {
             Files.copy(file.getInputStream(), targetPath, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
@@ -105,8 +124,26 @@ public class DocumentService {
         return mapToDto(document);
     }
 
+    private String extractBaseFilename(String filename) {
+        String normalized = filename.replace('\\', '/');
+        int lastSlash = normalized.lastIndexOf('/');
+        return (lastSlash >= 0 ? normalized.substring(lastSlash + 1) : normalized).trim();
+    }
+
     private String sanitizeFilename(String filename) {
-        return filename.replaceAll("[^a-zA-Z0-9._-]", "_");
+        return extractBaseFilename(filename)
+                .replaceAll("[^a-zA-Z0-9._-]", "_")
+                .replaceAll("\\.{2,}", ".");
+    }
+
+    private boolean hasPdfMagicBytes(MultipartFile file) {
+        try (InputStream in = file.getInputStream()) {
+            byte[] header = in.readNBytes(PDF_MAGIC.length);
+            return Arrays.equals(header, PDF_MAGIC);
+        } catch (IOException e) {
+            log.warn("Could not read uploaded file header: {}", e.getMessage());
+            return false;
+        }
     }
 
     @Transactional(readOnly = true)

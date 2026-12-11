@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
+import os
 import time
 
 app = FastAPI(
@@ -10,12 +11,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+_raw_origins = os.getenv("APP_CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
+_allowed_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+if not _allowed_origins or any("*" in o for o in _allowed_origins):
+    raise RuntimeError("APP_CORS_ORIGINS must list explicit origins without wildcards.")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 class EmbeddingRequest(BaseModel):

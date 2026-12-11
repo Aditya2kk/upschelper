@@ -32,20 +32,13 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success("Login successful", response));
     }
 
+    /**
+     * Client IP as resolved by the servlet container. With server.forward-headers-strategy=native,
+     * Tomcat only honours X-Forwarded-For when the connection comes from a trusted internal proxy,
+     * so clients can no longer spoof their IP by sending the header themselves.
+     */
     private String extractClientIp(jakarta.servlet.http.HttpServletRequest request) {
         if (request == null) return "127.0.0.1";
-        String xForwardedFor = request.getHeader("X-Forwarded-For");
-        if (xForwardedFor != null && !xForwardedFor.isEmpty() && !"unknown".equalsIgnoreCase(xForwardedFor)) {
-            return xForwardedFor.split(",")[0].trim();
-        }
-        String xRealIp = request.getHeader("X-Real-IP");
-        if (xRealIp != null && !xRealIp.isEmpty() && !"unknown".equalsIgnoreCase(xRealIp)) {
-            return xRealIp.trim();
-        }
-        String cfConnectingIp = request.getHeader("CF-Connecting-IP");
-        if (cfConnectingIp != null && !cfConnectingIp.isEmpty()) {
-            return cfConnectingIp.trim();
-        }
         return request.getRemoteAddr();
     }
 
@@ -56,9 +49,14 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout(@AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<ApiResponse<Void>> logout(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestBody(required = false) RefreshTokenRequest request) {
         if (userDetails != null) {
             authService.logout(userDetails.getId());
+        }
+        if (request != null && request.getRefreshToken() != null && !request.getRefreshToken().isBlank()) {
+            authService.revokeRefreshToken(request.getRefreshToken());
         }
         return ResponseEntity.ok(ApiResponse.success("Logged out successfully", null));
     }

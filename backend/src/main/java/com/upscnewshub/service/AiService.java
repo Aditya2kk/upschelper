@@ -177,7 +177,8 @@ public class AiService {
                 """.formatted(docName);
 
         String userPrompt = buildPromptByAction(action, userQuery, contextText);
-        String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + geminiApiKey.trim();
+        // Send the API key in a header instead of the URL so error logs and proxies do not capture it.
+        String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
 
         Map<String, Object> payload = Map.of(
                 "contents", List.of(
@@ -193,6 +194,7 @@ public class AiService {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.set("x-goog-api-key", geminiApiKey.trim());
 
         HttpEntity<Map<String, Object>> requestEntity = new HttpEntity<>(payload, headers);
         ResponseEntity<String> apiResponse = restTemplate.exchange(geminiUrl, HttpMethod.POST, requestEntity, String.class);

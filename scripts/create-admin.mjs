@@ -10,7 +10,14 @@ import bcrypt from 'bcryptjs';
 
 const { Client } = pg;
 
-const DB_URL = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/upscnewshub';
+// No default credentials: the connection string must be supplied explicitly, e.g.
+//   DATABASE_URL=postgresql://postgres:<password>@localhost:5432/upscnewshub npm run create-admin
+const DB_URL = process.env.DATABASE_URL;
+if (!DB_URL || !/^postgres(ql)?:\/\//.test(DB_URL)) {
+  console.error('❌ DATABASE_URL must be set to a postgresql:// connection string, e.g.');
+  console.error('   postgresql://postgres:<password>@localhost:5432/upscnewshub\n');
+  process.exit(1);
+}
 
 function ask(question, hideInput = false) {
   const rl = readline.createInterface({
