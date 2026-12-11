@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Aditya2kk/upschelper/actions/workflows/ci.yml"><img src="https://github.com/Aditya2kk/upschelper/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Spring%20Boot-3.3.3-brightgreen.svg" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/React-18%20%2B%20TypeScript-blue.svg" alt="React" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-blue.svg" alt="PostgreSQL" />

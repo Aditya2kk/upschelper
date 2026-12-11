@@ -266,7 +266,9 @@ export const AdminDashboard: React.FC = () => {
             setTelegramChannels(parsed);
             return;
           }
-        } catch (_) {}
+        } catch {
+          // Ignore malformed cached channels JSON
+        }
       }
     } finally {
       setIsLoadingChannels(false);
@@ -335,7 +337,9 @@ export const AdminDashboard: React.FC = () => {
   const handleToggleChannel = async (id: string | number) => {
     try {
       await api.patch(`/admin/channels/${id}/toggle`);
-    } catch {}
+    } catch {
+      // Offline fallback
+    }
 
     const updated = telegramChannels.map(c => c.id === id ? { ...c, active: !c.active } : c);
     setTelegramChannels(updated);
@@ -351,7 +355,9 @@ export const AdminDashboard: React.FC = () => {
 
     try {
       await api.delete(`/admin/channels/${id}`);
-    } catch {}
+    } catch {
+      // Offline fallback
+    }
 
     const updated = telegramChannels.filter(c => c.id !== id);
     setTelegramChannels(updated);

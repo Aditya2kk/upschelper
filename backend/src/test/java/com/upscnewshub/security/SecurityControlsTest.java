@@ -20,7 +20,7 @@ import static org.mockito.Mockito.*;
 
 class SecurityControlsTest {
 
-    private static final String VALID_JWT_SECRET = "0123456789abcdef0123456789abcdef";
+    private static final String VALID_JWT_SECRET = "test-jwt-secret-aaaaaaaaaaaaaaaa";
 
     @Test
     void secretsValidatorRejectsMissingShortAndPublishedSecrets() {

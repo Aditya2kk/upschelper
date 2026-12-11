@@ -1,0 +1,3 @@
+# Verified false positive: synthetic 32-byte dummy hex string ("0123456789abcdef" x 2)
+# used only in JUnit unit test fixture in commit 42f58048 (replaced with low-entropy dummy in HEAD).
+42f58048b70c1e0d422790d10f95dc4ed87a234d:backend/src/test/java/com/upscnewshub/security/SecurityControlsTest.java:generic-api-key:23

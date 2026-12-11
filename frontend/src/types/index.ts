@@ -70,7 +70,7 @@ export interface UpscAnalysis {
   background: string;
   challenges: string;
   governmentInitiatives: string;
-  wayForward: String;
+  wayForward: string;
   keywords: string;
 }
 

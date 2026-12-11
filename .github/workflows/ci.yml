@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Skip automated newspaper/news-only sync commits; any code/config/doc change triggers CI.
+    paths-ignore:
+      - 'frontend/public/newspapers/**'
+      - 'frontend/public/news/**'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: Backend (Maven verify + Testcontainers)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (with Maven cache)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Build, unit test, integration test (PostgreSQL Testcontainers), and JaCoCo report
+        run: mvn -B verify
+
+      - name: Print JaCoCo coverage summary
+        if: always() && hashFiles('backend/target/site/jacoco/jacoco.xml') != ''
+        run: |
+          python3 - <<'EOF'
+          import os, xml.etree.ElementTree as ET
+          root = ET.parse("target/site/jacoco/jacoco.xml").getroot()
+          lines = ["### Backend JaCoCo Coverage Summary", "", "| Metric | Covered | Total | Coverage |", "|---|---:|---:|---:|"]
+          for c in root.findall("counter"):
+              cov, mis = int(c.attrib["covered"]), int(c.attrib["missed"])
+              tot = cov + mis
+              pct = (100.0 * cov / tot) if tot else 0.0
+              lines.append(f"| {c.attrib['type']} | {cov:,} | {tot:,} | {pct:.1f}% |")
+          table = "\n".join(lines)
+          print(table)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(table + "\n")
+          EOF
+
+      - name: Upload JaCoCo coverage report
+        if: always() && hashFiles('backend/target/site/jacoco/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jacoco-report
+          path: backend/target/site/jacoco
+          retention-days: 14
+
+  frontend:
+    name: Frontend (ESLint + Typecheck + Build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20 (with npm cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (ESLint 9)
+        run: npm run lint
+
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+  secret-scan:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install verified gitleaks release
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          ARCHIVE="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${ARCHIVE}" -o "/tmp/${ARCHIVE}"
+          echo "${GITLEAKS_SHA256}  /tmp/${ARCHIVE}" | sha256sum -c -
+          tar -xzf "/tmp/${ARCHIVE}" -C /tmp gitleaks
+          chmod +x /tmp/gitleaks
+
+      - name: Run gitleaks secret scan
+        run: |
+          /tmp/gitleaks git --redact --verbose --log-opts="--no-textconv --all -- . :(exclude)*.pdf" .
