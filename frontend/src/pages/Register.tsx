@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Bot, Mail, Lock, User as UserIcon, ArrowRight, ShieldCheck, Eye, EyeOff, KeyRound, ChevronDown, ChevronUp } from 'lucide-react';
 import { api } from '../services/api';
@@ -17,6 +17,11 @@ export const Register: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // Pre-warm backend when user opens the registration page (helps Render free-tier cold starts)
+  useEffect(() => {
+    api.get('/auth/health').catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +71,13 @@ export const Register: React.FC = () => {
         }
       }
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Registration failed. Please check your inputs.');
+      if (!err.response) {
+        setError('Server is waking up or unreachable (free-tier cold start can take ~1–2 minutes). Please wait a moment and try again.');
+      } else if (err.response.status >= 500) {
+        setError(err.response?.data?.message || 'Server is temporarily unavailable (it may still be starting up). Please try again shortly.');
+      } else {
+        setError(err.response?.data?.message || 'Registration failed. Please check your inputs.');
+      }
     } finally {
       setIsLoading(false);
     }

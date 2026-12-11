@@ -72,10 +72,15 @@ export const Login: React.FC = () => {
         }
       }
     } catch (err: any) {
-      // Generic secure error message
-      setError(
-        err.response?.data?.message || 'Invalid email or password. Please try again.'
-      );
+      if (!err.response) {
+        setError('Server is waking up or unreachable (free-tier cold start can take ~1–2 minutes). Please wait a moment and try again.');
+      } else if (err.response.status >= 500) {
+        setError(err.response?.data?.message || 'Server is temporarily unavailable (it may still be starting up). Please try again shortly.');
+      } else {
+        setError(
+          err.response?.data?.message || 'Invalid email or password. Please try again.'
+        );
+      }
     } finally {
       setIsLoading(false);
     }
