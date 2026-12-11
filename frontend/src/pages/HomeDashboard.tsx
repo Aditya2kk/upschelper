@@ -64,43 +64,44 @@ export const HomeDashboard: React.FC = () => {
 
   const sampleNews = newsList.slice(0, 8);
 
+  const hour = new Date().getHours();
+  const timeGreeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
   return (
     <div className="space-y-8">
-      {/* Hero Welcome & AI Prompt Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/80 p-8 border border-indigo-500/20 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Editorial Welcome & Research Prompt Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#181715] p-6 sm:p-8 border border-[#2d2a25] shadow-xl">
         <div className="relative z-10 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                <span>AI-Powered Aspirant Assistant</span>
-              </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-                Good afternoon, <span className="gradient-text">{user?.name || 'Aspirant'}</span>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#e06d53] font-semibold mb-2">
+                Daily UPSC Briefing · {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </p>
+              <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#f2efe9] tracking-tight">
+                {timeGreeting}, <span className="italic text-[#e5b967]">{user?.name || 'Aspirant'}</span>
               </h1>
-              <p className="text-slate-400 text-sm mt-1">
-                Here is your curated daily UPSC intelligence briefing for {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.
+              <p className="text-[#9c9487] text-sm mt-1">
+                Query your uploaded PDFs for exact page citations or dive straight into today&apos;s editions.
               </p>
             </div>
           </div>
 
-          {/* Center Search Input */}
+          {/* Research Input */}
           <form onSubmit={handleSearchSubmit} className="relative max-w-3xl">
             <div className="relative flex items-center">
               <input
                 type="text"
-                placeholder='Ask anything: "Summarize India-China border disengagement in GS-II format"'
+                placeholder='Ask your documents: "Summarize India-China border disengagement in GS-II format"'
                 value={searchPrompt}
                 onChange={(e) => setSearchPrompt(e.target.value)}
-                className="w-full pl-5 pr-32 py-4 rounded-2xl bg-slate-950/80 border border-indigo-500/40 text-white placeholder-slate-500 text-sm md:text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 shadow-xl backdrop-blur-xl"
+                className="w-full pl-5 pr-36 py-3.5 rounded-xl bg-[#111110] border border-[#35322d] text-[#f2efe9] placeholder-[#6e685e] text-sm md:text-base focus:outline-none focus:border-[#d95338] focus:ring-2 focus:ring-[#d95338]/20 transition-all"
               />
               <button
                 type="submit"
-                className="absolute right-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-semibold flex items-center gap-2 shadow-lg shadow-indigo-500/25 transition-all"
+                className="absolute right-2 px-4 py-2 rounded-lg bg-[#b83b24] hover:bg-[#cf472d] text-white text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
-                <span>Ask AI</span>
-                <Sparkles className="w-4 h-4" />
+                <span>Research</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </form>
@@ -111,53 +112,53 @@ export const HomeDashboard: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div
           onClick={() => navigate('/newspapers')}
-          className="glass-panel p-5 rounded-2xl glass-panel-hover cursor-pointer border border-slate-800 flex flex-col justify-between group"
+          className="glass-panel p-5 rounded-xl glass-panel-hover cursor-pointer flex flex-col justify-between group"
         >
-          <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-3 group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-lg bg-[#23201d] border border-[#35322d] flex items-center justify-center text-[#e06d53] mb-3">
             <Newspaper className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 text-base">Newspapers</h3>
-            <p className="text-xs text-slate-400 mt-1">Official PDFs & e-papers</p>
+            <h3 className="font-serif font-bold text-[#f2efe9] text-base">Newspapers</h3>
+            <p className="text-xs text-[#9c9487] mt-1">Daily PDFs &amp; e-papers</p>
           </div>
         </div>
 
         <div
           onClick={() => navigate('/upsc')}
-          className="glass-panel p-5 rounded-2xl glass-panel-hover cursor-pointer border border-slate-800 flex flex-col justify-between group"
+          className="glass-panel p-5 rounded-xl glass-panel-hover cursor-pointer flex flex-col justify-between group"
         >
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-3 group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-lg bg-[#23201d] border border-[#35322d] flex items-center justify-center text-[#e5b967] mb-3">
             <GraduationCap className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 text-base">UPSC Hub</h3>
-            <p className="text-xs text-slate-400 mt-1">Prelims & Mains briefs</p>
+            <h3 className="font-serif font-bold text-[#f2efe9] text-base">UPSC Hub</h3>
+            <p className="text-xs text-[#9c9487] mt-1">Prelims &amp; Mains briefs</p>
           </div>
         </div>
 
         <div
           onClick={() => navigate('/ai/research')}
-          className="glass-panel p-5 rounded-2xl glass-panel-hover cursor-pointer border border-slate-800 flex flex-col justify-between group"
+          className="glass-panel p-5 rounded-xl glass-panel-hover cursor-pointer flex flex-col justify-between group"
         >
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-3 group-hover:scale-110 transition-transform">
-            <Sparkles className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-lg bg-[#23201d] border border-[#35322d] flex items-center justify-center text-[#d4a044] mb-3">
+            <BookOpen className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 text-base">AI Research</h3>
-            <p className="text-xs text-slate-400 mt-1">Hybrid RAG Q&A</p>
+            <h3 className="font-serif font-bold text-[#f2efe9] text-base">Document RAG</h3>
+            <p className="text-xs text-[#9c9487] mt-1">Page-cited PDF Q&amp;A</p>
           </div>
         </div>
 
         <div
           onClick={() => navigate('/documents')}
-          className="glass-panel p-5 rounded-2xl glass-panel-hover cursor-pointer border border-slate-800 flex flex-col justify-between group"
+          className="glass-panel p-5 rounded-xl glass-panel-hover cursor-pointer flex flex-col justify-between group"
         >
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3 group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 rounded-lg bg-[#23201d] border border-[#35322d] flex items-center justify-center text-emerald-400 mb-3">
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 text-base">My Documents</h3>
-            <p className="text-xs text-slate-400 mt-1">Upload & analyze PDFs</p>
+            <h3 className="font-serif font-bold text-[#f2efe9] text-base">My Documents</h3>
+            <p className="text-xs text-[#9c9487] mt-1">Upload &amp; index PDFs</p>
           </div>
         </div>
       </div>

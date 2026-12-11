@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, NavLink } from 'react-router-dom';
 import { Sidebar } from '../components/Sidebar';
 import { TopNav } from '../components/TopNav';
-import { LayoutDashboard, Newspaper, Flame, GraduationCap, Sparkles, MessageSquarePlus, Bug } from 'lucide-react';
+import { LayoutDashboard, Newspaper, Flame, GraduationCap, MessageSquarePlus } from 'lucide-react';
 import { FeedbackModal } from '../components/FeedbackModal';
 
 export const DashboardLayout: React.FC = () => {
-  const navigate = useNavigate();
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   const mobileNav = [
@@ -18,7 +17,7 @@ export const DashboardLayout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex overflow-x-hidden relative">
+    <div className="min-h-screen bg-[#111110] text-[#f2efe9] flex overflow-x-hidden relative">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
         <Sidebar />
@@ -32,24 +31,21 @@ export const DashboardLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* Floating 24/7 Glitch & Feedback Trigger Pill (Bottom-Right) */}
+      {/* Restrained Feedback Pill (Bottom-Right) */}
       <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-8 z-40">
         <button
           onClick={() => setIsFeedbackOpen(true)}
-          className="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-2xl shadow-indigo-600/50 border border-white/20 hover:scale-105 transition-all backdrop-blur-xl"
+          className="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1f1d1a] hover:bg-[#b83b24] text-[#f2efe9] text-xs font-semibold shadow-xl border border-[#3a352f] hover:border-[#b83b24] transition-colors"
         >
-          <MessageSquarePlus className="w-4 h-4 text-white group-hover:scale-110 transition-transform" />
-          <span className="hidden sm:inline">Report Glitch / Feedback</span>
-          <span className="sm:hidden">Feedback</span>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <MessageSquarePlus className="w-4 h-4 text-[#e5b967] group-hover:text-white transition-colors" />
+          <span className="hidden sm:inline">Feedback</span>
         </button>
       </div>
 
-      {/* Feedback Modal Triggered from Floating Pill */}
       <FeedbackModal isOpen={isFeedbackOpen} onClose={() => setIsFeedbackOpen(false)} />
 
       {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-slate-900/95 border-t border-slate-800 backdrop-blur-lg z-40 flex items-center justify-around px-2">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#151412]/95 border-t border-[#282622] backdrop-blur-md z-40 flex items-center justify-around px-2">
         {mobileNav.map((item) => {
           const Icon = item.icon;
           return (
@@ -58,7 +54,7 @@ export const DashboardLayout: React.FC = () => {
               to={item.path}
               className={({ isActive }) =>
                 `flex flex-col items-center gap-1 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-indigo-400 font-semibold' : 'text-slate-500 hover:text-slate-300'
+                  isActive ? 'text-[#e06d53] font-semibold' : 'text-[#7d766b] hover:text-[#d4cec3]'
                 }`
               }
             >

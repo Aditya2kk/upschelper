@@ -1,8 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Bot, Mail, Lock, ArrowRight, ShieldCheck, Eye, EyeOff, GraduationCap, Shield, Server, Sparkles, RefreshCw } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Mail,
+  Lock,
+  ArrowRight,
+  ArrowLeft,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Shield,
+  Server,
+  CheckCircle2,
+} from 'lucide-react';
 import { api } from '../services/api';
 import { useAuthStore } from '../store/authStore';
+import { BrandMark } from '../components/BrandMark';
 
 export const Login: React.FC = () => {
   const navigate = useNavigate();
@@ -15,14 +29,14 @@ export const Login: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingSeconds, setLoadingSeconds] = useState(0);
   const [selectedRoleTab, setSelectedRoleTab] = useState<'ASPIRANT' | 'ADMIN'>('ASPIRANT');
-  const timerRef = useRef<any>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Pre-warm backend immediately when user arrives on login page
   useEffect(() => {
     api.get('/auth/health').catch(() => {});
   }, []);
 
-  // Timer to detect Render cold-start and provide crystal-clear user guidance
+  // Timer to surface Render free-tier cold-start progress clearly
   useEffect(() => {
     if (isLoading) {
       setLoadingSeconds(0);
@@ -57,29 +71,29 @@ export const Login: React.FC = () => {
     try {
       const res = await api.post('/auth/login', {
         email: trimmedEmail,
-        password
+        password,
       });
 
       if (res.data.success) {
         const { accessToken, refreshToken, user } = res.data.data;
         setAuth(user, accessToken, refreshToken);
 
-        // Redirect based on server-verified role
         if (user.role === 'ADMIN') {
           navigate('/admin');
         } else {
           navigate('/dashboard');
         }
       }
-    } catch (err: any) {
-      if (!err.response) {
+    } catch (err: unknown) {
+      const apiErr = (typeof err === 'object' && err !== null ? err : {}) as {
+        response?: { status?: number; data?: { message?: string } };
+      };
+      if (!apiErr.response) {
         setError('Server is waking up or unreachable (free-tier cold start can take ~1–2 minutes). Please wait a moment and try again.');
-      } else if (err.response.status >= 500) {
-        setError(err.response?.data?.message || 'Server is temporarily unavailable (it may still be starting up). Please try again shortly.');
+      } else if ((apiErr.response.status ?? 0) >= 500) {
+        setError(apiErr.response.data?.message || 'Server is temporarily unavailable (it may still be starting up). Please try again shortly.');
       } else {
-        setError(
-          err.response?.data?.message || 'Invalid email or password. Please try again.'
-        );
+        setError(apiErr.response.data?.message || 'Invalid email or password. Please try again.');
       }
     } finally {
       setIsLoading(false);
@@ -87,171 +101,223 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-600/20 via-purple-600/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="flex justify-center">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center shadow-xl shadow-indigo-500/30 ring-1 ring-white/20">
-            <Bot className="w-8 h-8 text-white" />
+    <div className="min-h-screen paper-grain text-[#141311] flex flex-col">
+      {/* Compact Top Bar */}
+      <div className="border-b border-[#dcd5c7] bg-[#f7f4ed]/90 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <Link to="/">
+            <BrandMark variant="light" />
+          </Link>
+          <div className="flex items-center gap-5 text-sm">
+            <Link to="/about" className="text-[#57524a] hover:text-[#141311] font-medium transition-colors hidden sm:inline">
+              About
+            </Link>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-[#57524a] hover:text-[#b83b24] font-medium transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Home</span>
+            </Link>
           </div>
         </div>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-white tracking-tight">
-          Welcome to <span className="gradient-text">UPSC NewsHub AI</span>
-        </h2>
-        <p className="mt-2 text-center text-sm text-slate-400">
-          Smart Current Affairs & Newspaper Research Platform
-        </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="glass-panel py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-slate-800/80 backdrop-blur-2xl">
-          
-          {/* Role Portal Selector */}
-          <div className="mb-6 grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900/80 border border-slate-800">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedRoleTab('ASPIRANT');
-                setError(null);
-              }}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-                selectedRoleTab === 'ASPIRANT'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Aspirant Portal</span>
-            </button>
+      {/* Main Split Editorial Layout */}
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10 lg:py-16">
+        <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Editorial Column */}
+          <motion.div
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="hidden lg:block lg:col-span-6 space-y-6 pr-4"
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#b83b24] font-semibold">
+              Member Desk Access
+            </p>
+            <h1 className="font-serif font-bold text-4xl leading-[1.1] tracking-tight text-[#141311]">
+              Pick up right where your <span className="italic text-[#b83b24]">morning reading</span> left off.
+            </h1>
+            <p className="text-sm text-[#4a453d] leading-relaxed">
+              Sign in to access today&apos;s synced newspaper editions, your uploaded PDF notes,
+              and grounded page-cited UPSC Q&amp;A.
+            </p>
 
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedRoleTab('ADMIN');
-                setError(null);
-              }}
-              className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
-                selectedRoleTab === 'ADMIN'
-                  ? 'bg-amber-600 text-white shadow-md shadow-amber-500/25'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin Console</span>
-            </button>
-          </div>
-
-          {error && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-medium flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>{error}</span>
+            <div className="space-y-3 pt-4 border-t border-[#dcd5c7]">
+              {[
+                'Your uploaded PDFs and bookmarks stay private to your account.',
+                'Rotating SHA-256 refresh tokens keep sessions secure across refreshes.',
+                'Dedicated Admin Console access for verified administrators.',
+              ].map((line) => (
+                <div key={line} className="flex items-start gap-2.5 text-xs text-[#4a453d]">
+                  <CheckCircle2 className="w-4 h-4 text-[#1b4d3e] shrink-0 mt-0.5" />
+                  <span>{line}</span>
+                </div>
+              ))}
             </div>
-          )}
+          </motion.div>
 
-          <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={selectedRoleTab === 'ADMIN' ? 'admin@example.com' : 'aspirant@example.com'}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-950/60 border border-slate-800 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-                  autoComplete="email"
-                />
+          {/* Right Form Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6 w-full max-w-md mx-auto"
+          >
+            <div className="bg-white rounded-2xl border border-[#cfc7b8] shadow-[0_18px_45px_-22px_rgba(20,19,17,0.22)] p-7 sm:p-9">
+              <div className="mb-6">
+                <h2 className="font-serif font-bold text-2xl text-[#141311]">Sign in</h2>
+                <p className="text-xs text-[#6d665c] mt-1">
+                  Enter your credentials to open your UPSC NewsHub workspace.
+                </p>
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-2.5 rounded-xl text-sm bg-slate-950/60 border border-slate-800 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-                  autoComplete="current-password"
-                />
+              {/* Role Portal Selector */}
+              <div className="mb-6 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f4f0e6] border border-[#e0d9cb]">
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2.5 p-1 text-slate-500 hover:text-slate-300 transition-colors"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => {
+                    setSelectedRoleTab('ASPIRANT');
+                    setError(null);
+                  }}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
+                    selectedRoleTab === 'ASPIRANT'
+                      ? 'bg-[#141311] text-[#f7f4ed] shadow-sm'
+                      : 'text-[#57524a] hover:text-[#141311]'
+                  }`}
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>Aspirant Portal</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRoleTab('ADMIN');
+                    setError(null);
+                  }}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition-all ${
+                    selectedRoleTab === 'ADMIN'
+                      ? 'bg-[#b83b24] text-white shadow-sm'
+                      : 'text-[#57524a] hover:text-[#141311]'
+                  }`}
+                >
+                  <Shield className="w-3.5 h-3.5" />
+                  <span>Admin Console</span>
                 </button>
               </div>
-            </div>
 
-            {isLoading && loadingSeconds >= 2 && (
-              <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-indigo-200 space-y-1.5 animate-in fade-in">
-                <div className="flex items-center gap-2 font-semibold">
-                  <Server className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-                  <span>
-                    {loadingSeconds < 6
-                      ? 'Connecting to secure cloud server...'
-                      : loadingSeconds < 15
-                      ? 'Waking up cloud server instance... (Render free tier boot)'
-                      : 'Finalizing database authentication... almost ready!'}
-                  </span>
+              {error && (
+                <div className="mb-5 p-3.5 rounded-xl bg-[#fdf1ee] border border-[#e7bfb5] text-[#9e2f1b] text-xs font-medium flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{error}</span>
                 </div>
-                <div className="w-full bg-slate-800 rounded-full h-1 overflow-hidden">
-                  <div
-                    className="bg-indigo-500 h-full rounded-full transition-all duration-1000"
-                    style={{ width: `${Math.min(95, loadingSeconds * 6)}%` }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className={`w-full flex justify-center items-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white shadow-lg transition-all disabled:opacity-75 ${
-                selectedRoleTab === 'ADMIN'
-                  ? 'bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 shadow-amber-500/25'
-                  : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-indigo-500/25'
-              }`}
-            >
-              {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>
-                    {loadingSeconds < 3
-                      ? 'Signing in...'
-                      : `Connecting to Cloud (${loadingSeconds}s)...`}
-                  </span>
-                </div>
-              ) : (
-                <>
-                  <span>{selectedRoleTab === 'ADMIN' ? 'Sign in to Admin Console' : 'Sign in as Aspirant'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
               )}
-            </button>
-          </form>
 
-          <div className="mt-6 text-center pt-4 border-t border-slate-800/80">
-            <p className="text-xs text-slate-400">
-              New Aspirant?{' '}
-              <Link to="/register" className="font-semibold text-indigo-400 hover:text-indigo-300 underline">
-                Create an Account
-              </Link>
-            </p>
-          </div>
+              <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+                <div>
+                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57524a] mb-1.5">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-[#8a8275] absolute left-3.5 top-3" />
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={selectedRoleTab === 'ADMIN' ? 'admin@example.com' : 'aspirant@example.com'}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-[#faf8f3] border border-[#d6cebf] text-[#141311] placeholder-[#9c9487] focus:outline-none focus:border-[#b83b24] focus:bg-white focus:ring-2 focus:ring-[#b83b24]/15 transition-all"
+                      autoComplete="email"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#57524a] mb-1.5">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-[#8a8275] absolute left-3.5 top-3" />
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full pl-10 pr-11 py-2.5 rounded-xl text-sm bg-[#faf8f3] border border-[#d6cebf] text-[#141311] placeholder-[#9c9487] focus:outline-none focus:border-[#b83b24] focus:bg-white focus:ring-2 focus:ring-[#b83b24]/15 transition-all"
+                      autoComplete="current-password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-2.5 p-1 text-[#736c61] hover:text-[#141311] transition-colors"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {isLoading && loadingSeconds >= 2 && (
+                  <div className="p-3 rounded-xl bg-[#f4f0e6] border border-[#dcd5c7] text-xs text-[#4a453d] space-y-1.5">
+                    <div className="flex items-center gap-2 font-semibold text-[#141311]">
+                      <Server className="w-3.5 h-3.5 text-[#b83b24] animate-pulse" />
+                      <span>
+                        {loadingSeconds < 6
+                          ? 'Connecting to server...'
+                          : loadingSeconds < 20
+                          ? 'Waking up cloud instance (free-tier cold start)...'
+                          : 'Still starting up — thank you for waiting...'}
+                      </span>
+                    </div>
+                    <div className="w-full bg-[#e0d9cb] rounded-full h-1 overflow-hidden">
+                      <div
+                        className="bg-[#b83b24] h-full rounded-full transition-all duration-1000"
+                        style={{ width: `${Math.min(95, loadingSeconds * 4)}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className={`w-full flex justify-center items-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white transition-colors disabled:opacity-70 mt-2 ${
+                    selectedRoleTab === 'ADMIN'
+                      ? 'bg-[#b83b24] hover:bg-[#992e1a]'
+                      : 'bg-[#141311] hover:bg-[#b83b24]'
+                  }`}
+                >
+                  {isLoading ? (
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>
+                        {loadingSeconds < 3
+                          ? 'Signing in...'
+                          : `Connecting (${loadingSeconds}s)...`}
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <span>{selectedRoleTab === 'ADMIN' ? 'Sign in to Admin Console' : 'Sign in as Aspirant'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+
+              <div className="mt-6 text-center pt-5 border-t border-[#ece6da]">
+                <p className="text-xs text-[#6d665c]">
+                  New Aspirant?{' '}
+                  <Link to="/register" className="font-semibold text-[#b83b24] hover:underline">
+                    Create an Account
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
