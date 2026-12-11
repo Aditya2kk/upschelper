@@ -10,6 +10,7 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,16 +30,23 @@ public class DocumentProcessorService {
     private final DocumentRepository documentRepository;
     private final DocumentChunkRepository documentChunkRepository;
     private final OcrService ocrService;
+    private final TextChunker textChunker;
 
-    private static final int CHUNK_WORD_SIZE = 400;
-    private static final int CHUNK_WORD_OVERLAP = 50;
-
+    @Autowired
     public DocumentProcessorService(DocumentRepository documentRepository,
                                      DocumentChunkRepository documentChunkRepository,
-                                     OcrService ocrService) {
+                                     OcrService ocrService,
+                                     TextChunker textChunker) {
         this.documentRepository = documentRepository;
         this.documentChunkRepository = documentChunkRepository;
         this.ocrService = ocrService;
+        this.textChunker = textChunker;
+    }
+
+    DocumentProcessorService(DocumentRepository documentRepository,
+                             DocumentChunkRepository documentChunkRepository,
+                             OcrService ocrService) {
+        this(documentRepository, documentChunkRepository, ocrService, new TextChunker());
     }
 
     /**
@@ -130,7 +138,7 @@ public class DocumentProcessorService {
                     if (rawLetters < 300 || (rawPageText.length() > 50 && (double) questionMarks / rawPageText.length() > 0.2)) {
                         pagesNeedingOcr.add(page - 1); // 0-indexed for renderer
                     } else {
-                        pageTextMap.put(page, cleanText(rawPageText));
+                        pageTextMap.put(page, textChunker.cleanText(rawPageText));
                     }
                 } catch (Exception e) {
                     log.warn("Text extraction check failed on page {}: {}", page, e.getMessage());
@@ -146,7 +154,7 @@ public class DocumentProcessorService {
                     int pageNum = pageIdx + 1;
                     String ocrText = ocrResults.getOrDefault(pageIdx, "");
                     if (!ocrText.trim().isEmpty()) {
-                        pageTextMap.put(pageNum, cleanText(ocrText));
+                        pageTextMap.put(pageNum, textChunker.cleanText(ocrText));
                     } else {
                         pageTextMap.put(pageNum, "");
                     }
@@ -164,7 +172,7 @@ public class DocumentProcessorService {
                     fullDocText.append("--- PAGE ").append(page).append(" ---\n")
                             .append(cleanedPageText).append("\n\n");
 
-                    List<String> pageChunks = splitIntoWordChunks(cleanedPageText, CHUNK_WORD_SIZE, CHUNK_WORD_OVERLAP);
+                    List<String> pageChunks = textChunker.splitIntoWordChunks(cleanedPageText);
                     for (String chunkText : pageChunks) {
                         long letters = chunkText.chars().filter(Character::isLetter).count();
                         if (letters >= 15 && chunkText.trim().length() > 20) {
@@ -173,7 +181,7 @@ public class DocumentProcessorService {
                                     .chunkIndex(globalChunkIndex++)
                                     .pageNumber(page)
                                     .content(chunkText.trim())
-                                    .tokenCount(estimateTokens(chunkText))
+                                    .tokenCount(textChunker.estimateTokens(chunkText))
                                     .build();
                             chunks.add(chunk);
                         }
@@ -201,47 +209,5 @@ public class DocumentProcessorService {
                 document.getChunks().addAll(chunks);
             }
         }
-    }
-
-    private List<String> splitIntoWordChunks(String text, int chunkSize, int overlap) {
-        List<String> chunks = new ArrayList<>();
-        String[] words = text.split("\\s+");
-        if (words.length <= chunkSize) {
-            chunks.add(text);
-            return chunks;
-        }
-
-        int start = 0;
-        while (start < words.length) {
-            int end = Math.min(start + chunkSize, words.length);
-            StringBuilder chunk = new StringBuilder();
-            for (int i = start; i < end; i++) {
-                chunk.append(words[i]).append(" ");
-            }
-            chunks.add(chunk.toString().trim());
-
-            if (end == words.length) break;
-            start += (chunkSize - overlap);
-        }
-        return chunks;
-    }
-
-    private String cleanText(String raw) {
-        if (raw == null) return "";
-        return raw.replaceAll("\uFFFD", " ")
-                .replaceAll("[\uE000-\uF8FF]", " ")
-                .replaceAll("(?i)https?://[^\\s]+", " ")
-                .replaceAll("[\\p{Cntrl}&&[^\r\n\t]]", " ")
-                .replaceAll("\\r\\n", "\n")
-                .replaceAll("\\r", "\n")
-                .replaceAll("[\\t\\f]", " ")
-                .replaceAll(" +", " ")
-                .replaceAll("\n{3,}", "\n\n")
-                .trim();
-    }
-
-    private int estimateTokens(String text) {
-        if (text == null) return 0;
-        return (int) Math.ceil(text.length() / 4.0);
     }
 }

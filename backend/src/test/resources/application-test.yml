@@ -1,0 +1,17 @@
+app:
+  jwt:
+    # Test-only 32+ byte secret (never used in production)
+    secret: test-jwt-signing-secret-for-integration-tests-only-at-least-32-bytes
+    expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  security:
+    admin-secret: test-admin-secret-for-integration-tests
+    rate-limit:
+      auth-requests-per-minute: 200
+  cors:
+    allowed-origins: http://localhost:5173
+  storage:
+    local-path: ${java.io.tmpdir}/upsc-newshub-test-uploads
+  ai:
+    gemini:
+      api-key: ""
