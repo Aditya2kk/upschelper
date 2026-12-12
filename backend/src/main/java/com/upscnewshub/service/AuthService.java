@@ -11,6 +11,7 @@ import com.upscnewshub.repository.UserRepository;
 import com.upscnewshub.security.CustomUserDetails;
 import com.upscnewshub.security.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -156,6 +157,12 @@ public class AuthService {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         User user = userRepository.findById(userDetails.getId())
                 .orElseThrow(() -> new BadRequestException("User not found"));
+
+        // Enforce Admin portal role restriction server-side before issuing tokens or logging success
+        if ("ADMIN".equalsIgnoreCase(request.getPortal()) && !"ADMIN".equalsIgnoreCase(user.getRole())) {
+            throw new AccessDeniedException(
+                    "Access denied. This account is an Aspirant account and does not have Administrator privileges.");
+        }
 
         // Record last login timestamp, IP address, and User-Agent
         user.setLastLoginAt(LocalDateTime.now());

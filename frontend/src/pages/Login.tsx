@@ -72,13 +72,30 @@ export const Login: React.FC = () => {
       const res = await api.post('/auth/login', {
         email: trimmedEmail,
         password,
+        portal: selectedRoleTab,
       });
 
       if (res.data.success) {
         const { accessToken, refreshToken, user } = res.data.data;
+
+        if (selectedRoleTab === 'ADMIN' && user.role !== 'ADMIN') {
+          // Defense-in-depth: revoke issued token and refuse Admin portal access for non-ADMIN accounts
+          api
+            .post(
+              '/auth/logout',
+              refreshToken ? { refreshToken } : undefined,
+              accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : undefined
+            )
+            .catch(() => {});
+          setError(
+            'Access denied. This account is an Aspirant (USER) account and does not have Administrator privileges. Switch to the Aspirant tab to sign in.'
+          );
+          return;
+        }
+
         setAuth(user, accessToken, refreshToken);
 
-        if (user.role === 'ADMIN') {
+        if (selectedRoleTab === 'ADMIN' && user.role === 'ADMIN') {
           navigate('/admin');
         } else {
           navigate('/dashboard');

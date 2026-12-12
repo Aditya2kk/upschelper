@@ -51,7 +51,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Void>> handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
-        ApiResponse<Void> response = ApiResponse.error("Access denied.", "FORBIDDEN", request.getRequestURI());
+        String message = (ex.getMessage() != null && !ex.getMessage().isBlank()) ? ex.getMessage() : "Access denied.";
+        ApiResponse<Void> response = ApiResponse.error(message, "FORBIDDEN", request.getRequestURI());
         return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
     }
 

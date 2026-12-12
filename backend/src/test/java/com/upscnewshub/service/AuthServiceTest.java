@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -117,6 +118,33 @@ class AuthServiceTest {
 
         assertThat(res.getUser().getRole()).isEqualTo("ADMIN");
         assertThat(res.getAccessToken()).isEqualTo("admin-jwt");
+    }
+
+    @Test
+    void loginRejectsNonAdminUserOnAdminPortalWithoutIssuingTokens() {
+        UUID userId = UUID.randomUUID();
+        User aspirant = User.builder()
+                .id(userId)
+                .name("Regular Aspirant")
+                .email("aspirant@example.com")
+                .passwordHash("$2a$10$encoded")
+                .role("USER")
+                .build();
+        CustomUserDetails principal = CustomUserDetails.create(aspirant);
+        Authentication auth = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());
+
+        when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class))).thenReturn(auth);
+        when(userRepository.findById(userId)).thenReturn(Optional.of(aspirant));
+
+        LoginRequest adminPortalLogin = new LoginRequest("aspirant@example.com", "Password123!", "ADMIN");
+
+        assertThatThrownBy(() -> authService.login(adminPortalLogin, "127.0.0.1", "TestBrowser"))
+                .isInstanceOf(AccessDeniedException.class)
+                .hasMessageContaining("Administrator privileges");
+
+        verify(tokenProvider, never()).generateToken(any());
+        verify(refreshTokenRepository, never()).save(any());
+        verify(userLoginAuditRepository, never()).save(any());
     }
 
     @Test

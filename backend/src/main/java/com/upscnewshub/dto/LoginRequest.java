@@ -12,6 +12,9 @@ public class LoginRequest {
     @NotBlank(message = "Password is required")
     private String password;
 
+    /** Optional login portal selected in UI ("ASPIRANT" or "ADMIN"). */
+    private String portal;
+
     public LoginRequest() {}
 
     public LoginRequest(String email, String password) {
@@ -19,9 +22,18 @@ public class LoginRequest {
         this.password = password;
     }
 
+    public LoginRequest(String email, String password, String portal) {
+        this.email = email;
+        this.password = password;
+        this.portal = portal;
+    }
+
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+
+    public String getPortal() { return portal; }
+    public void setPortal(String portal) { this.portal = portal; }
 }

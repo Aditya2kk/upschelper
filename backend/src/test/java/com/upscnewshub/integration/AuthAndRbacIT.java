@@ -105,6 +105,27 @@ class AuthAndRbacIT extends AbstractPostgresIT {
         String adminToken = registerUser("Verified Admin", adminEmail, "Password123!", TEST_ADMIN_SECRET)
                 .path("accessToken").asText();
 
+        // Aspirant cannot log in via the ADMIN portal (403 Forbidden), while Admin succeeds (200 OK)
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", aspirantEmail,
+                                "password", "Password123!",
+                                "portal", "ADMIN"
+                        ))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.errorCode").value("FORBIDDEN"));
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "email", adminEmail,
+                                "password", "Password123!",
+                                "portal", "ADMIN"
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.user.role").value("ADMIN"));
+
         String[] adminRoutes = {
                 "/api/admin/users",
                 "/api/admin/login-history",
