@@ -1,6 +1,40 @@
 {
-  "lastFetch": "2026-12-14T01:12:13.619Z",
+  "lastFetch": "2026-12-14T06:25:15.248Z",
   "newspapers": [
+    {
+      "id": "tg-1631",
+      "telegramMsgId": 1631,
+      "title": "Indian Express — Delhi Edition",
+      "originalFilename": "INDIAN EXPRESS HD Delhi 14~12~2026.pdf",
+      "caption": "INDIAN EXPRESS HD Delhi 14~12~2026",
+      "editionDate": "2026-12-14",
+      "displayDate": "Monday, 14 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/Indian-Express-Delhi-2026-12-14.pdf",
+      "filename": "Indian-Express-Delhi-2026-12-14.pdf",
+      "fileSize": 9112320,
+      "fileSizeMB": "8.7",
+      "fetchedAt": "11:55 am",
+      "fetchedTimestamp": "2026-12-14T06:25:14.472Z",
+      "source": "National Daily Edition"
+    },
+    {
+      "id": "tg-1632",
+      "telegramMsgId": 1632,
+      "title": "Indian Express — HD Edition",
+      "originalFilename": "INDIAN EXPRESS UPSC IAS EDITION HD 14~12~2026.pdf",
+      "caption": "INDIAN EXPRESS UPSC IAS EDITION HD 14~12~2026.",
+      "editionDate": "2026-12-14",
+      "displayDate": "Monday, 14 December 2026",
+      "language": "English",
+      "pdfUrl": "/newspapers/Indian-Express-HD-2026-12-14.pdf",
+      "filename": "Indian-Express-HD-2026-12-14.pdf",
+      "fileSize": 3416473,
+      "fileSizeMB": "3.3",
+      "fetchedAt": "11:55 am",
+      "fetchedTimestamp": "2026-12-14T06:25:04.196Z",
+      "source": "National Daily Edition"
+    },
     {
       "id": "tg-9548",
       "telegramMsgId": 9548,
@@ -7194,5 +7228,5 @@
     }
   ],
   "channel": "National e-Paper Archives",
-  "totalPapers": 423
+  "totalPapers": 425
 }
